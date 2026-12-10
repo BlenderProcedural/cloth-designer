@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cloth Designer</title>
-<meta name="description" content="Draw sewing patterns in Blender, sew their edges and simulate the garment on the GPU. 34 outfits and 47 garments dress a character in one click; every one is a pattern you can open and change.">
+<meta name="description" content="Draw sewing patterns in Blender, sew their edges and simulate the garment on the GPU. 74 outfits and 54 garments dress a character in one click; every one is a pattern you can open and change.">
 <meta property="og:title" content="Cloth Designer: sewing patterns and GPU cloth inside Blender">
 <meta property="og:description" content="Draw the pattern. Sew it. Drape it.">
 <meta property="og:image" content="https://blenderprocedural.github.io/cloth-designer/images/store/featured.jpg">
@@ -31,7 +31,7 @@
 <section class="paper intro">
   <div class="wrap">
     <h1><span class="sr">Cloth Designer. </span>Draw the pattern. Sew it. Drape it.</h1>
-    <p class="lede">Cloth Designer is a garment workshop inside Blender. You draw sewing patterns in a 2D window, sew their edges together, and a cloth solver on your NVIDIA GPU closes the seams around your character. 34 outfits and 47 single garments are ready to wear, and each of them is a pattern you can open and change.</p>
+    <p class="lede">Cloth Designer is a garment workshop inside Blender. You draw sewing patterns in a 2D window, sew their edges together, and a cloth solver on your NVIDIA GPU closes the seams around your character. 74 outfits and 54 single garments are ready to wear, and each of them is a pattern you can open and change.</p>
 
     <div class="label">
       <table>
@@ -90,8 +90,8 @@
       <li>Rigged characters are dressed in their rest pose, and every visible mesh on the same armature collides with the cloth.</li>
       <li>A mannequin is built in for garments without a character, with fingers when you need them.</li>
     </ul>
-    <div class="shot"><img src="images/outfits.jpg?v=2" width="1656" height="1896" loading="lazy" alt="The 34 outfits, each on the same mannequin: Casual, Summer, Sport, Winter, Street, Hero, Streetwear, Cyber, Puffer, Track Suit, Cyberpunk, Racing, Camping, Trench, Samurai, Gown, Gambeson, Overalls, Parka, Cloak, Bowling, Boho, Tactical, Techwear, Biker, Suit, School Uniform, Flight Suit, Hanfu, Qipao, Victorian, Maid, Tavern, Wasteland"></div>
-    <div class="shot"><img src="images/garments.jpg?v=2" width="1652" height="1904" loading="lazy" alt="The 47 single garments, from a sleeveless top and a T-shirt to a trench coat, a kimono top, a plate carrier, a blazer, a qipao, a laced corset and a hooded poncho"></div>
+    <div class="shot"><img src="images/outfits.jpg?v=3" width="1652" height="2992" loading="lazy" alt="The 74 outfits, each on the same mannequin: Casual, Summer, Sport, Winter, Street, Hero, Streetwear, Cyber, Puffer, Track Suit, Cyberpunk, Racing, Camping, Trench, Samurai, Gown, Gambeson, Overalls, Parka, Cloak, Bowling, Boho, Tactical, Techwear, Biker, Suit, School Uniform, Flight Suit, Hanfu, Qipao, Victorian, Maid, Tavern, Wasteland, Police, Officer, Scrubs, Chef, Site Worker, Sailor, Firefighter, Basketball, Football, Baseball, Martial Arts, Cheerleader, Dapper, Office, Bride, Ball Gown, Regency, Fifties, Gothic, Pajamas, Lounge, Seventies, Varsity, Cargo, Skater, Monk, Mage, Greek, Egyptian, Kaftan, Sherwani, Nomad, Cossack, Hanbok, Lehenga, Pirate, Western, Ranger, Knight, Royal"></div>
+    <div class="shot"><img src="images/garments.jpg?v=3" width="1652" height="2176" loading="lazy" alt="The 54 single garments, from a sleeveless top and a T-shirt to a trench coat, a kimono top, a plate carrier, a blazer, a qipao, a laced corset, a hooded poncho, a tunic, a stand collar coat, a waistcoat, a flare dress and a tabard"></div>
     <p class="note">These are the pictures of the add-on's own gallery: Cycles renders of its drapes, with scanned CC0 fabric textures added for the render. The scans are not part of the add-on; a dressed outfit shows the add-on's simpler fabric surfaces until you give it your materials.</p>
   </div>
 </section>
@@ -163,7 +163,7 @@
       <div class="piece"><div class="letter">B</div><h3>Sewing</h3><p>Seams between edges and parts of edges, one run of edges to another, tacks and pins. Fold angle and fold strength. Stay tape, binding, piping, topstitch rows with their own thread.</p></div>
       <div class="piece"><div class="letter">C</div><h3>Fabric</h3><p>Twelve presets: cotton, jersey, silk, wool, denim, leather, chiffon, fleece, satin, canvas, rib and nylon. Nine surfaces from plain weave to leather. Fused interfacing, quilting, puff, prints.</p></div>
       <div class="piece"><div class="letter">D</div><h3>Simulation</h3><p>A GPU cloth solver built on NVIDIA Warp and Newton, running in its own process beside Blender. Self collision, garment layers, pressure, rigid panels, hard trims, zippers, buttons and hoods. Grab Cloth, Strain and Fit maps.</p></div>
-      <div class="piece"><div class="letter">E</div><h3>Dressing</h3><p>Dress Character with 34 outfits and 47 garments in a picture gallery. Character measuring, a mannequin with measurements and fingers, arrangement points round the body, refit to new measurements.</p></div>
+      <div class="piece"><div class="letter">E</div><h3>Dressing</h3><p>Dress Character with 74 outfits and 54 garments in a picture gallery. Character measuring, a mannequin with measurements and fingers, arrangement points round the body, refit to new measurements.</p></div>
       <div class="piece"><div class="letter">F</div><h3>Output</h3><p>Final mesh in quads with thickness and packed UVs. Bake Animation. Colorways. Pattern export to DXF, SVG and JSON; DXF import.</p></div>
     </div>
   </div>
@@ -176,7 +176,7 @@
       <tr><th>Blender</th><td>4.5 LTS, 5.2 LTS or 5.3. Installing and the window tests were run on all three; the simulation tests on 5.3.</td></tr>
       <tr><th>System</th><td>Windows, 64-bit. Not available for macOS or Linux.</td></tr>
       <tr><th>Graphics card</th><td>An NVIDIA GPU with a driver that supports CUDA 13. Developed and tested on a GeForce RTX 5080; other NVIDIA cards are expected to work and were not tested. Without one the solver runs on the CPU, which works and is slow. AMD and Intel GPUs are not used.</td></tr>
-      <tr><th>Install</th><td>One 149 MB zip from Preferences › Get Extensions › Install from Disk; about 520 MB installed. The engine is inside the zip, nothing else is downloaded. The first simulation after installing compiles the engine for about a minute.</td></tr>
+      <tr><th>Install</th><td>One 153 MB zip from Preferences › Get Extensions › Install from Disk; about 520 MB installed. The engine is inside the zip, nothing else is downloaded. The first simulation after installing compiles the engine for about a minute.</td></tr>
       <tr><th>Licence</th><td>GPL-3.0-or-later. Bundles NVIDIA Warp 1.20.0 and Newton 1.8.0 (Apache-2.0).</td></tr>
     </table>
   </div>
@@ -194,6 +194,7 @@
       <li>Bodies with tails, antlers or digitigrade legs are measured as well as they can be; the garments go on and do not fit well.</li>
       <li>The Gloves garment does not sit cleanly on the fingers in this version.</li>
       <li>Pleats do not stay pressed: the Pleated Skirt is cut from flared panels whose seams read as pleat edges.</li>
+      <li>Stripes, borders, checks and reflective bands on the outfits are plain colour prints on the panels, not sewn pieces. Sashes and cords are sewn flat on the garment, not tied.</li>
       <li>Zippers, buttons and the hood are states you set. Nothing moves a zip pull while the cloth simulates.</li>
       <li>The fabric presets are not calibrated against measurements of real fabrics.</li>
     </ul>
@@ -201,7 +202,7 @@
 </section>
 
 <footer>
-  <div class="wrap"><p>© BlenderProcedural. Cloth Designer 1.6.0 is an add-on for Blender. The dark studio pictures and loops on this page are Cycles renders of garments simulated with the add-on; the fabric scans in them are CC0 textures from Poly Haven and are not included.</p></div>
+  <div class="wrap"><p>© BlenderProcedural. Cloth Designer 1.7.0 is an add-on for Blender. The dark studio pictures and loops on this page are Cycles renders of garments simulated with the add-on; the fabric scans in them are CC0 textures from Poly Haven and are not included.</p></div>
 </footer>
 
 <script src="assets/embed.js?v=2"></script>

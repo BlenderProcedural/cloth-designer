@@ -9,15 +9,15 @@ Live page: https://blenderprocedural.github.io/cloth-designer/
 The store description shows the page in an iframe:
 
 ```html
-<iframe src="https://blenderprocedural.github.io/cloth-designer/?v=2"
-        style="border:0;display:block;width:100%;aspect-ratio:832/12513"
+<iframe src="https://blenderprocedural.github.io/cloth-designer/?v=3"
+        style="border:0;display:block;width:100%;aspect-ratio:832/13172"
         loading="lazy" title="Cloth Designer"></iframe>
 ```
 
 Raise the `?v=` number when the page changes: GitHub Pages caches files for about ten minutes.
 
 Inside a frame (or with `?embed=1`) the page is laid out 832 px wide and zoomed to the frame width, so its height is
-always 832 : 12513 and the iframe's `aspect-ratio` fits it at any column width; the frame never scrolls.
+always 832 : 13172 and the iframe's `aspect-ratio` fits it at any column width; the frame never scrolls.
 
 Inside a frame, `assets/embed.js` opens links in a new tab and posts `{type: "cloth-designer-height", height}` to the parent page, so a host that listens can size the frame.
 
