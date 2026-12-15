@@ -54,6 +54,17 @@
   </div>
 </section>
 
+<section class="band paper" style="padding-top:0" id="promo" data-film data-yt="" data-file="media/promo_film.mp4?v=5" data-title="Cloth Designer film" hidden>
+  <div class="wrap">
+    <h2>The film.</h2>
+    <div class="film">
+      <img src="media/promo.jpg?v=5" width="1280" height="720" loading="lazy" alt="The name Cloth Designer above the flat pattern pieces of a coat, red seam lines joining their edges">
+      <button type="button">Play the film</button>
+    </div>
+    <p class="note">A minute and a half, with sound. The film loads once you press the button. The garments are Cycles renders of simulated cloth. The scenes in the Blender window are recorded with version 1.7.2 and sped up.</p>
+  </div>
+</section>
+
 <section class="band studio">
   <div class="wrap">
     <h2>From flat panels to a garment that hangs.</h2>
@@ -68,7 +79,7 @@
   </div>
 </section>
 
-<section class="band paper" id="film" data-film data-yt="" data-file="media/tutorial_film.mp4?v=4" hidden>
+<section class="band paper" id="film" data-film data-yt="" data-file="media/tutorial_film.mp4?v=4" data-title="Cloth Designer tutorial" hidden>
   <div class="wrap">
     <h2>The tutorial, start to finish.</h2>
     <p class="say">Four chapters recorded in Blender: dress a character, draw your own pattern, closures and colours and the final mesh, then an animation.</p>
@@ -319,11 +330,11 @@
     var v = r[el.getAttribute('data-release')];
     if (v) el.textContent = v;
   });
-  // the tutorial: from YouTube when it has an id there, else the file beside the page; loaded only on a click
-  var film = document.querySelector('[data-film]');
-  var id = film && film.getAttribute('data-yt');
-  var file = film && film.getAttribute('data-file');
-  if (film && (id || file)) {
+  // a film: from YouTube when its section has an id there, else the file beside the page; loaded only on a click
+  [].forEach.call(document.querySelectorAll('[data-film]'), function (film) {
+    var id = film.getAttribute('data-yt');
+    var file = film.getAttribute('data-file');
+    if (!id && !file) return;
     film.hidden = false;
     film.querySelector('button').addEventListener('click', function () {
       var f;
@@ -340,12 +351,12 @@
         f.playsInline = true;
         f.preload = 'auto';
       }
-      f.title = 'Cloth Designer tutorial';
+      f.title = film.getAttribute('data-title') || 'Cloth Designer';
       var box = film.querySelector('.film');
       box.innerHTML = '';
       box.appendChild(f);
     });
-  }
+  });
 })();
 </script>
 <script src="assets/embed.js?v=4"></script>
