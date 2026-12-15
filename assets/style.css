@@ -161,6 +161,81 @@ h2::before {
 .needs th { width: 190px; padding-right: 20px; font-weight: 700; }
 .needs td { color: var(--soft); }
 
+/* two ways on from the top of the page: a woven label and a chalk outline */
+.acts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.acts a {
+  display: inline-block; padding: 14px 24px 15px; border-radius: var(--r);
+  background: var(--ink); color: var(--cream); font-weight: 700; font-size: 18px; line-height: 1.2; text-decoration: none;
+}
+.acts a.second { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.acts a:hover { background: var(--chalk); color: #fff; box-shadow: none; }
+.studio .acts a { background: var(--cream); color: var(--ink); }
+.studio .acts a.second { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 2px var(--cream); }
+.studio .acts a:hover { background: var(--chalk2); color: var(--night); box-shadow: none; }
+
+kbd {
+  display: inline-block; padding: 0 7px; border: 1px solid var(--ink); border-bottom-width: 2px; border-radius: 6px;
+  background: var(--cream); font: 700 0.84em/1.5 var(--font);
+}
+code { padding: 1px 6px; border-radius: 6px; background: var(--paper2); font: 400 0.9em/1.4 Consolas, "SF Mono", Menlo, monospace; }
+
+/* the recorded film: a poster until it is asked for, so nothing loads from elsewhere before a click */
+.film { position: relative; margin-top: 30px; border-radius: var(--r); overflow: hidden; background: var(--night); aspect-ratio: 16 / 9; }
+.film img, .film iframe, .film video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.film video { object-fit: contain; background: #000; }
+.film button {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  padding: 16px 28px 17px; border: 0; border-radius: var(--r); cursor: pointer;
+  background: var(--chalk); color: #fff; font: 700 20px/1.2 var(--font);
+}
+.film button:hover { background: var(--ink); }
+[data-film][hidden] { display: none; }
+
+/* measured numbers, set like the size chart */
+.perf { width: 100%; margin-top: 30px; border-collapse: collapse; background: var(--cream); border-radius: var(--r); overflow: hidden; }
+.perf th { padding: 10px 16px; background: var(--ink); color: var(--cream); font-size: 14px; font-weight: 700; text-align: left; }
+.perf td { padding: 13px 16px; font-size: 19px; font-weight: 700; line-height: 1.25; border-top: 1px solid var(--rule); }
+.perf td small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--grey); }
+.perf tbody tr:first-child td { border-top: 0; }
+.perf td:first-child { white-space: nowrap; }
+
+/* versions and questions: a number or a question on the left, the text beside it */
+.rows { margin-top: 30px; border-top: 2px solid var(--ink); }
+.rows > div { display: grid; grid-template-columns: 250px 1fr; gap: 0 28px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--ink); }
+.rows h3 { margin: 0; font-size: 21px; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+.rows .num { font-size: 34px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; }
+.rows p { font-size: 16.5px; line-height: 1.55; color: var(--soft); }
+.rows p + p { margin-top: 8px; }
+
+/* the last band: back to the studio */
+.cta { padding: 76px 0 80px; }
+.cta h2 { max-width: 12em; font-size: 50px; }
+.cta .say { font-size: 19px; }
+
+/* ------------------------------------------------------------------ documentation */
+.back { font-size: 15px; font-weight: 700; color: var(--grey); margin-bottom: 18px; }
+.back a { color: var(--chalk); text-decoration: none; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px 0; margin-top: 30px; max-width: 46em; }
+.toc a { padding: 0 14px; border-left: 2px dashed var(--chalk); font-size: 16px; font-weight: 700; text-decoration: none; line-height: 1.5; }
+.toc a:hover { color: var(--chalk); }
+.docs .intro { padding-top: 54px; }
+.docs .doc { padding: 0 0 54px; }
+.docs .doc h2 { font-size: 34px; }
+.how { margin: 22px 0 0; padding: 0; list-style: none; counter-reset: how; max-width: 44em; }
+.how li { position: relative; padding: 10px 0 10px 50px; font-size: 17px; line-height: 1.5; border-top: 1px solid var(--rule); counter-increment: how; }
+.how li:first-child { border-top: 0; }
+.how li::before {
+  content: counter(how); position: absolute; left: 0; top: 9px; width: 30px; height: 30px; border: 2px solid var(--ink); border-radius: 50%;
+  background: var(--cream); font-weight: 700; font-size: 15px; line-height: 26px; text-align: center;
+}
+.keys { width: 100%; max-width: 44em; margin-top: 22px; border-collapse: collapse; border-top: 2px solid var(--ink); }
+.keys th, .keys td { padding: 11px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; font-size: 17px; line-height: 1.5; }
+.keys th { width: 250px; padding-right: 20px; font-weight: 700; }
+.keys td { color: var(--soft); }
+.keys.wide { max-width: none; }
+.keys.wide th { width: 330px; }
+.docs .perf { max-width: 44em; }
+
 footer { padding: 34px 0 60px; border-top: 2px dashed var(--chalk); font-size: 14px; line-height: 1.55; color: var(--grey); }
 footer p { max-width: 52em; }
 
@@ -185,4 +260,8 @@ html.framed footer { padding-bottom: 84px; }
   html:not(.framed) .label td { display: block; border-right: 0; border-bottom: 1px solid var(--rule); }
   html:not(.framed) .label td::before { content: attr(data-h); display: block; font-size: 13px; font-weight: 400; color: var(--grey); }
   html:not(.framed) .needs th { width: 120px; }
+  html:not(.framed) .rows > div { grid-template-columns: 1fr; gap: 8px 0; }
+  html:not(.framed) .cta h2 { font-size: 34px; }
+  html:not(.framed) .keys th, html:not(.framed) .keys.wide th { width: 42%; }
+  html:not(.framed) .perf th, html:not(.framed) .perf td { padding: 9px 10px; font-size: 15px; }
 }

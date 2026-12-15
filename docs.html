@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cloth Designer: documentation</title>
+<meta name="description" content="How to install and use Cloth Designer, the sewing pattern and GPU cloth add-on for Blender: dressing a character, the pattern window, sewing, fabrics, closures, maps, the final mesh, baking and export.">
+<link rel="stylesheet" href="assets/style.css?v=4">
+<script src="release.js?v=4"></script>
+</head>
+<body class="docs">
+
+<section class="paper intro">
+  <div class="wrap">
+    <p class="back"><a href="./">Cloth Designer</a> / Documentation</p>
+    <h1>How to use it.</h1>
+    <p class="lede">Everything is in one sidebar tab of the 3D view, <b>Cloth Designer</b>, and one tab of the pattern window, <b>Pattern</b>. This page follows the order you work in: install, dress a character, change the pattern, finish and export.</p>
+    <nav class="toc">
+      <a href="#install">Install</a><a href="#dress">Dress a character</a><a href="#simulate">Simulate</a><a href="#grab">Grab Cloth</a><a href="#pattern">The pattern window</a><a href="#sew">Sewing</a><a href="#fabric">Fabrics and colours</a><a href="#closures">Closures</a><a href="#maps">Strain and Fit maps</a><a href="#density">Particle distance and speed</a><a href="#output">Final mesh, bake, export</a><a href="#messages">What the panel tells you</a><a href="#trouble">When something goes wrong</a>
+    </nav>
+  </div>
+</section>
+
+<section class="band paper doc" id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <ol class="how">
+      <li>In Blender open <b>Edit › Preferences › Get Extensions</b>, open the arrow menu at the top right and choose <b>Install from Disk</b>.</li>
+      <li>Pick <code data-release="zip"></code>. Nothing else has to be installed and nothing is downloaded: the simulation engine is inside the zip.</li>
+      <li>Open the sidebar of the 3D view with <kbd>N</kbd> and click the <b>Cloth Designer</b> tab.</li>
+    </ol>
+    <p class="say">The first simulation after installing compiles the engine for your graphics card. That takes about a minute, once. The Simulation panel shows which device is used: <b>GPU:</b> and the card's name, or <b>CPU:</b> when no NVIDIA card with a current driver was found.</p>
+  </div>
+</section>
+
+<section class="band paper doc" id="dress">
+  <div class="wrap">
+    <h2>Dress a character</h2>
+    <ol class="how">
+      <li>Select your character: its mesh or its armature.</li>
+      <li>In <b>Dress Character</b>, click the picture. The gallery opens with every outfit and single garment as it looks when it is on; click one. The list under the picture holds the same entries by name, and the line below it says what the outfit is made of.</li>
+      <li>Press <b>Dress Character</b>. The character is measured, every garment of the outfit is cut for its body, placed around it and sewn. The simulation starts by itself.</li>
+    </ol>
+    <ul class="sewn">
+      <li><b>Any character:</b> an imported FBX, OBJ or glTF, a sculpt, a base mesh. T pose, A pose and the poses in between are measured.</li>
+      <li><b>Rigged characters</b> are dressed in their rest pose. Every visible mesh on the same armature (clothes, hair, props) collides with the cloth. <b>Rest Pose / Animation</b> switches the character between the two.</li>
+      <li><b>Real size:</b> a character shorter than 0.9 m or taller than 2.4 m is scaled to 1.70 m first, because cloth is simulated at its real size. The panel says so.</li>
+      <li><b>Replace</b> removes the garments made earlier for the same character before the new outfit goes on.</li>
+      <li><b>No character?</b> <b>Garment › New Garment</b> makes a single garment on the built-in mannequin; <b>Mannequin / Measurements</b> sets its height, chest, waist and hip.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band paper doc" id="simulate">
+  <div class="wrap">
+    <h2>Simulate</h2>
+    <p class="say"><b>Simulate</b> starts the cloth; the button becomes <b>Pause</b> and then <b>Resume</b>. The arrow beside it steps one frame, the loop arrow resets the garment to where it was arranged.</p>
+    <ul class="sewn">
+      <li>The seams close first, one garment layer after the other, then gravity comes in. The panel shows <b>Sewing: seams … % closed</b> while that happens.</li>
+      <li>The line under it is the measured time of a frame on your machine and where it goes (solver, read back).</li>
+      <li>While the simulation runs the garment follows the character when it moves, and every change you make to the pattern is taken over: the garment is remeshed and keeps its shape.</li>
+      <li><b>Substeps</b> and <b>Iterations</b> are the solver's two quality settings. The outfits are made for 10 substeps and 12 iterations.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band paper doc" id="grab">
+  <div class="wrap">
+    <h2>Grab Cloth</h2>
+    <p class="say">Simulate turns on <b>Grab Cloth</b>, the hand that pulls the garment while it simulates.</p>
+    <table class="keys">
+      <tr><th>Drag on the garment</th><td>Pull it</td></tr>
+      <tr><th>Wheel while pulling</th><td>Towards you or away from you</td></tr>
+      <tr><th><kbd>Space</kbd> or <kbd>P</kbd> while pulling</th><td>Pin the cloth where you hold it</td></tr>
+      <tr><th><kbd>Alt</kbd> + click</th><td>Take pins off</td></tr>
+      <tr><th><kbd>Ctrl</kbd> + wheel</th><td>Size of the hand</td></tr>
+      <tr><th><kbd>Esc</kbd></th><td>Grab Cloth off</td></tr>
+    </table>
+    <p class="say"><b>Release Pins</b> takes every pin off at once. <b>Pick Panel in 3D</b>: click the garment in the 3D view to select that panel in the pattern (Shift adds).</p>
+  </div>
+</section>
+
+<section class="band paper doc" id="pattern">
+  <div class="wrap">
+    <h2>The pattern window</h2>
+    <p class="say"><b>Open Pattern Editor</b> splits the 3D view; the pattern lies on the left with its tools in the <b>Pattern</b> tab. Lengths are real lengths, in centimetres or millimetres (<b>Units</b>).</p>
+    <ul class="sewn">
+      <li><b>Draw:</b> Rectangle, Ellipse, Polygon (click the corners, click the first corner again to close) and Bezier make a panel.</li>
+      <li><b>Bend Edge:</b> drag an edge into a curve. <b>Select</b>: drag a point or an edge, or type an edge's length in <b>Active Edge</b>.</li>
+      <li><b>Internal lines and shapes</b> inside a panel: fold lines with an angle, lines to sew a pocket on, closed shapes.</li>
+      <li><b>Darts and pleats:</b> knife, box and inverted box pleats.</li>
+      <li><b>Mirror (Linked):</b> the mirrored panel follows every change of its source until you choose <b>Unlink Mirror</b>.</li>
+      <li><b>Arrange around the avatar:</b> Front, Back, Left, Right put the selected panel on that side of the body; <b>Move / Wrap</b> moves it and bends it round the body.</li>
+      <li><b>Sizes:</b> <b>Add Size Range</b> grades the pattern from a size chart; the other sizes are drawn nested round it.</li>
+      <li><b>From 3D:</b> <b>3D Pen</b> draws pieces on the body; <b>Flatten Mesh</b> turns a Blender mesh with seam edges into panels.</li>
+      <li>A right click on a panel opens its menu: Duplicate, Mirror (Linked), Quilt, Add Graphic, Delete.</li>
+    </ul>
+    <p class="say"><kbd>Esc</kbd> cancels what you are doing, then goes back to the Select tool, then leaves the editor.</p>
+  </div>
+</section>
+
+<section class="band paper doc" id="sew">
+  <div class="wrap">
+    <h2>Sewing</h2>
+    <ul class="sewn">
+      <li><b>Sew:</b> click an edge, then the edge it is sewn to. Drag along an edge for a seam on part of it.</li>
+      <li><b>Tack</b> joins two single points. <b>Sew M:N</b> sews one run of edges to another run.</li>
+      <li>When the two sides of a seam differ in length the Seams panel shows both lengths and the difference.</li>
+      <li>A seam can carry a <b>fold angle</b>, so a collar starts turned over, and a finish: topstitch rows with their own thread, binding, piping, stay tape.</li>
+      <li><b>Add Patch Pocket</b> sews a pocket onto an internal line of a panel.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band paper doc" id="fabric">
+  <div class="wrap">
+    <h2>Fabrics and colours</h2>
+    <ul class="sewn">
+      <li>Twelve presets: cotton, jersey, silk, wool, denim, leather, chiffon, fleece, satin, canvas, rib and nylon. Each has a weight, stretch limits along warp and weft, a bending stiffness along the grain and a surface.</li>
+      <li>The gear beside a fabric opens <b>Edit Fabric</b>: colour, weight, stiffness, surface. <b>Add</b> puts another preset into the garment.</li>
+      <li><b>Colorways › Add</b> keeps the colours you have as "Original" and makes a copy to recolour. Click a colorway to show it; <b>Render All</b> renders the camera once per colorway.</li>
+      <li>Per panel: <b>Pressure</b>, <b>Shrink</b>, <b>Puff</b> and <b>Quilt</b> (diamond, channel or square lines).</li>
+    </ul>
+    <p class="note">The fabric presets are chosen to behave differently from each other; they are not calibrated against measurements of real fabrics.</p>
+  </div>
+</section>
+
+<section class="band paper doc" id="closures">
+  <div class="wrap">
+    <h2>Closures</h2>
+    <p class="say">A garment with a zipper, buttons or a hood shows <b>Closures</b> in the Simulation panel. They are states you set, also while the cloth simulates: a zipper shut, half open or open; buttons buttoned or open; a hood up or down. On one test character a jacket whose zipper was opened all the way while it simulated slid off the shoulders; if that happens, zip it half way.</p>
+  </div>
+</section>
+
+<section class="band paper doc" id="maps">
+  <div class="wrap">
+    <h2>Strain and Fit maps</h2>
+    <p class="say"><b>Display</b> in the Simulation panel colours the garment live, with a legend in the viewport.</p>
+    <ul class="sewn">
+      <li><b>Strain:</b> how far the cloth is stretched against its cut pattern. The panel gives the largest value and the value 95 % of the cloth stays under.</li>
+      <li><b>Fit:</b> where the cloth lies on the body, green where it fits, yellow where it is tight, red where it is too tight; where it hangs off the body, blue by how far.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band paper doc" id="density">
+  <div class="wrap">
+    <h2>Particle distance and speed</h2>
+    <p class="say">The particle distance is the size of the cloth's triangles. Sew and arrange at the <b>Preview</b> distance (2 cm), then refine. A panel can have its own particle distance.</p>
+    <table class="perf" id="perf-docs">
+      <thead><tr><th>T-shirt and jeans</th><th>Particles</th><th>Time for one frame</th><th>Graphics memory</th></tr></thead>
+      <tbody>
+        <tr><td>2 cm</td><td>5,067</td><td>0.09 s</td><td>0.2 GB</td></tr>
+        <tr><td>1 cm</td><td>19,926</td><td>0.20 s</td><td>0.3 GB</td></tr>
+        <tr><td>7.5 mm</td><td>35,121</td><td>0.36 s</td><td>0.6 GB</td></tr>
+        <tr><td>5 mm</td><td>78,577</td><td>0.88 s</td><td>1.7 GB</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Measured on a GeForce RTX 5080 in Blender 5.3, the card otherwise idle: the solver with 10 substeps and 12 iterations at 30 frames a second of animation, the median frame of 230, over three to six runs. This is not real time. Sewn at Preview and then refined, as the add-on does by default, this outfit had no body part through the cloth at 1 cm and at 7.5 mm, standing and in a quarter turn. At 5 mm it holds while the character stands; in the turn the body comes through in places and a side seam opens.</p>
+  </div>
+</section>
+
+<section class="band paper doc" id="output">
+  <div class="wrap">
+    <h2>Final mesh, bake, export</h2>
+    <ul class="sewn">
+      <li><b>Output › Create Final Mesh</b> makes an ordinary Blender mesh: welded seams, the fabrics' thickness, stitch threads and a packed UV map. <b>Quads</b> gives a quad grid along the grain of each panel. The simulated garment is hidden and stays in the file.</li>
+      <li><b>Bake Animation</b> steps through the scene's frame range, simulates one frame per scene frame and leaves a "Baked" copy of the garment that plays back without the add-on. <kbd>Esc</kbd> cancels. <b>Auto Substeps</b> raises the substeps where the character moves fast.</li>
+      <li><b>Export Pattern</b> writes DXF (cut line, sew line, notches, grain line and labels on their own layers), SVG at 1:1 in millimetres, or JSON. <b>Import</b> reads DXF pattern files and the add-on's JSON.</li>
+      <li>Pattern, seams, fabrics and the draped shape are saved in the .blend file.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band paper doc" id="messages">
+  <div class="wrap">
+    <h2>What the panel tells you</h2>
+    <p class="say">When a garment cannot sit right on a character, the Simulation panel says why. It changes nothing in your scene.</p>
+    <table class="keys wide">
+      <tr><th>"… seam points cannot close: '…' is between the two sides"</th><td>A part of the character, for example a strap or a flap of its own clothes, lies between the two sides of a seam and holds it open. Take that mesh out of the colliders or remove the part, then simulate again.</td></tr>
+      <tr><th>"A part of '…' goes through the garment"</th><td>The garment could not close round that part. Either there is too little room (legs closer together than two layers of cloth need) or the garment was not cut for it (a quiver under a T-shirt). The height tells you where to look.</td></tr>
+      <tr><th>"… seam points stay open: … are both held in place"</th><td>Both sides of a seam are held where they are, by Hold on Body or a Rigid panel. Release one of the two.</td></tr>
+      <tr><th>"Cloth contact lists were full on … frame(s)"</th><td>More cloth touched cloth than the solver had room for, so contacts were dropped on those frames. The lists are made longer automatically; simulate again.</td></tr>
+      <tr><th>"'…' was placed again"</th><td>After a change to the pattern this panel could not keep its draped shape (it is new, or its outline changed too much), so it was arranged round the body again.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="band paper doc" id="trouble">
+  <div class="wrap">
+    <h2>When something goes wrong</h2>
+    <ul class="sewn">
+      <li><b>A layered outfit closed badly.</b> Three-layer outfits land a little differently from run to run. Press Reset and Simulate again.</li>
+      <li><b>The first Simulate takes a minute.</b> The engine is compiling for your card. It happens once per installed version.</li>
+      <li><b>The panel says CPU.</b> No NVIDIA card with a driver that supports CUDA 13 was found. The simulation works on the CPU and is slow.</li>
+      <li><b>Cloth comes through the body in a fast move.</b> Raise Substeps, or bake with Auto Substeps on.</li>
+      <li><b>A fine mesh does not settle.</b> Leave <b>Sew at Preview</b> on: the garment is sewn at 2 cm and the fine mesh takes over once it sits. The cloth moves a little in the frame of the takeover.</li>
+    </ul>
+    <p class="say">The limits of this version are listed on the <a href="./#limits">product page</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><p>© BlenderProcedural. Cloth Designer <span data-release="version"></span>, an add-on for Blender 4.5 LTS, 5.2 LTS and 5.3 on Windows. Made with AI.</p></div>
+</footer>
+<script>
+(function () {
+  var r = window.CLOTH_RELEASE || {};
+  [].forEach.call(document.querySelectorAll("[data-release]"), function (el) { el.textContent = r[el.getAttribute("data-release")] || ""; });
+})();
+</script>
+<script src="assets/embed.js?v=4"></script>
+</body>
+</html>

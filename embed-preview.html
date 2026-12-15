@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloth Designer: how the page sits in the store's description</title>
+<meta name="robots" content="noindex">
+<style>
+  body { margin: 0; background: #f3f3f3; font: 15px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #222; }
+  .col { width: 832px; max-width: 100%; margin: 24px auto; background: #fff; }
+  .col p { margin: 0; padding: 16px 0; }
+  iframe { width: 100%; height: auto; border: 0; display: block; }
+</style>
+</head>
+<body>
+<!-- The store's description column is 832 px wide on a desktop.  The iframe below is the one the description uses:
+     change its aspect-ratio here first, check that nothing is cut off at the bottom, then copy it to the store. -->
+<div class="col">
+  <p>The store's own intro paragraph stands here.</p>
+  <iframe id="page" src="./?v=4" title="Cloth Designer" style="aspect-ratio: 832 / 19059;"></iframe>
+</div>
+<script>
+  // the page posts its height (in its own 832 px layout): the ratio to copy
+  window.addEventListener('message', function (e) {
+    if (!e.data || e.data.type !== 'cloth-designer-height') return;
+    document.title = 'height ' + e.data.height;
+    window.CLOTH_PAGE_HEIGHT = e.data.height;
+  });
+</script>
+</body>
+</html>
