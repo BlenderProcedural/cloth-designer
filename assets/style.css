@@ -11,7 +11,8 @@
 /* in the store's frame the frame has the page's height: no scroll bar, which would take 15 px of the width */
 html.still, html.still body { overflow: hidden; }
 html { background: var(--grey); -webkit-text-size-adjust: 100%; }
-html.still { background: var(--red); }
+/* nothing behind the sections, so a frame on half pixels shows the store and not a coloured hairline; the last one reaches a little further */
+html.still { background: transparent; } .still .end { box-shadow: 0 40px 0 var(--red); }
 body { font: 400 17px/1.5 "CD", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -.011em; color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img, video, svg { display: block; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
