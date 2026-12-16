@@ -1,0 +1,1102 @@
+WEBVTT
+
+1
+00:00:05.400 --> 00:00:11.210
+Bu ders, bir kenarın tamamının başka bir kenarın
+tamamına dikilmediği dikişler hakkında.
+
+2
+00:00:11.250 --> 00:00:14.930
+Sıfır beş, dress proje dosyasından başlıyor.
+
+3
+00:00:14.970 --> 00:00:18.133
+Edit Pattern'a, sonra Frame Pattern'a tıklayın.
+
+4
+00:00:18.233 --> 00:00:20.543
+Önce bir yan yırtmaç.
+
+5
+00:00:20.583 --> 00:00:23.406
+Bir dikişi değiştirmek için satırını bilmeniz
+gerekir:
+
+6
+00:00:23.446 --> 00:00:28.583
+Select ile kenara tıklayın, o kenardaki dikiş Seams
+panelinde bir nokta ile işaretlenir.
+
+7
+00:00:28.623 --> 00:00:31.700
+Satırın sonundaki X dikişi kaldırır.
+
+8
+00:00:31.800 --> 00:00:34.220
+Şimdi yalnızca üst kısmı dikin.
+
+9
+00:00:34.260 --> 00:00:37.659
+Sew aracıyla, dikişin biteceği yerde kenara basın ve
+kenar boyunca yukarı,
+
+10
+00:00:37.699 --> 00:00:40.830
+köşeyi geçene kadar sürükleyin.
+
+11
+00:00:40.870 --> 00:00:43.580
+Aynısını arka panelde yapın.
+
+12
+00:00:43.620 --> 00:00:49.300
+Tek tıklama kenarın tamamını diker; sürükleme
+yalnızca üzerinden geçtiğiniz kısmı diker.
+
+13
+00:00:49.400 --> 00:00:56.280
+Simulate'e tıklayın. Dikiş, sürüklemenin başladığı
+yere kadar tutar; onun altında iki kenar serbesttir.
+
+14
+00:00:56.320 --> 00:01:00.400
+Köşeyi fareyle çekmek yırtmacın açık olduğunu
+gösterir.
+
+15
+00:01:09.833 --> 00:01:14.159
+Kısmi dikişi yırtmaçlar için, bir dikişte bırakılan
+açıklık için ya da kısa bir kenar
+
+16
+00:01:14.199 --> 00:01:18.200
+daha uzun bir kenarın yalnızca bir kısmına
+geldiğinde kullanın.
+
+17
+00:01:18.300 --> 00:01:23.160
+İkinci durum: iki taraf aynı sayıda kenardan
+oluşmuyor.
+
+18
+00:01:23.200 --> 00:01:26.010
+Diğer yanın iki dikişini kaldırın.
+
+19
+00:01:26.050 --> 00:01:30.470
+Sonra Add Point ile arkanın uzun kenarına bir nokta
+koyun.
+
+20
+00:01:30.510 --> 00:01:35.260
+Artık bu yanda önün iki, arkanın üç kenarı var.
+
+21
+00:01:35.500 --> 00:01:37.860
+Tıklama sırası önemlidir.
+
+22
+00:01:37.900 --> 00:01:40.637
+Bir tarafın kenarlarını birbiri ardına,
+
+23
+00:01:40.677 --> 00:01:45.310
+panelin çevresinde saat yönünün tersine seçin: her
+dış hat bu yönde ilerler.
+
+24
+00:01:45.350 --> 00:01:48.670
+Önün bu yanında bu, yukarıdan aşağıya demektir.
+
+25
+00:01:48.710 --> 00:01:52.900
+İkinci kenar için Shift'i basılı tutun ve Set Side
+A'ya tıklayın.
+
+26
+00:01:53.000 --> 00:01:59.580
+Sonra arkanın üç kenarı, yine saat yönünün tersine:
+arkanın bu yanında bu, aşağıdan yukarıya demektir.
+
+27
+00:01:59.620 --> 00:02:01.630
+Sew M:N'e tıklayın.
+
+28
+00:02:01.670 --> 00:02:05.069
+İki zincir yan yana yatırılır ve bir tarafın bir
+kenarının diğer
+
+29
+00:02:05.109 --> 00:02:09.080
+tarafın bir kenarına denk geldiği her parça için bir
+dikiş yapılır.
+
+30
+00:02:09.120 --> 00:02:12.480
+Dikiş çizgilerine bakın: kesişmemeleri gerekir.
+
+31
+00:02:12.520 --> 00:02:16.633
+Kesişiyorlarsa geri alın ve kenarları diğer sırayla
+seçin.
+
+32
+00:02:16.733 --> 00:02:21.453
+Simulate'e tıklayın. Yan, boyunca kapalı kalır.
+
+33
+00:02:21.493 --> 00:02:25.500
+Bunu bir panel parçalara bölündüğünde, bir kemer ya
+da roba birkaç panelle
+
+34
+00:02:25.540 --> 00:02:30.963
+birleştiğinde ya da yalnızca bir tarafa nokta
+ekledikten sonra kullanın.
+
+35
+00:02:41.667 --> 00:02:46.267
+Büzgü, uzun bir kenarın daha kısa bir kenara
+dikildiği bir giysi ister.
+
+36
+00:02:46.307 --> 00:02:49.526
+Elbisede böyle bir dikiş yok; bu yüzden bu ders
+
+37
+00:02:49.566 --> 00:02:53.787
+hazır bir kıyafet kullanıyor: Summer adlı üst ve
+etek.
+
+38
+00:02:53.827 --> 00:02:58.817
+Karakteri seçin, kıyafeti seçin ve Dress Character'a
+tıklayın.
+
+39
+00:02:59.900 --> 00:03:01.900
+Kalıp düzenleyiciyi açın.
+
+40
+00:03:01.940 --> 00:03:06.850
+Eteğin üst kenarı kemere dikilidir ve kemerden daha
+uzundur.
+
+41
+00:03:06.890 --> 00:03:10.245
+O kenara tıklayın: dikişi Seams panelinde bir nokta
+
+42
+00:03:10.285 --> 00:03:13.187
+alır ve kalıp üzerinde iki uzunluk da görünür;
+
+43
+00:03:13.227 --> 00:03:17.730
+otuz beş santimetre kemere karşı kırk yedi
+santimetre etek.
+
+44
+00:03:17.770 --> 00:03:22.833
+Bu, bir virgül otuz beşlik bir orandır; büzgüyü
+yapan bu fazla uzunluktur.
+
+45
+00:03:22.933 --> 00:03:26.683
+Dikiş seçiliyken Set Gather Ratio'ya tıklayın.
+
+46
+00:03:26.723 --> 00:03:28.823
+Bir virgül sekiz yazın.
+
+47
+00:03:28.863 --> 00:03:35.843
+Resize, hangi panelin değişeceğini belirler: satır
+önce birinci tarafı yazar, etek ikinci taraftır.
+
+48
+00:03:35.883 --> 00:03:41.900
+Etek paneli genişler, kemer olduğu gibi kalır ve
+kumaş daha çok büzülür.
+
+49
+00:03:42.000 --> 00:03:45.570
+Eteğin arkası kemere iki yarım halinde dikilidir.
+
+50
+00:03:45.610 --> 00:03:48.710
+Üst kenarına tıklayın ve aynı oranı verin.
+
+51
+00:03:48.750 --> 00:03:53.546
+Bir virgül altının üzerinde satırlar işaretlenir ve
+kalıpta bir uyarı satırı belirir:
+
+52
+00:03:53.586 --> 00:03:57.410
+büzgünün güçlü olduğunu bildiren bir not, hata
+değil.
+
+53
+00:04:12.533 --> 00:04:15.193
+Elastic tek bir kenar üzerinde çalışır.
+
+54
+00:04:15.233 --> 00:04:17.983
+Eteğin ön panelinin etek ucuna tıklayın.
+
+55
+00:04:18.023 --> 00:04:22.621
+Pattern Tools panelinde, Active Edge altında
+Elastic'i sıfır virgül altı yapın:
+
+56
+00:04:22.661 --> 00:04:27.133
+kenar artık kendini boyunun yüzde altmışına çeker.
+
+57
+00:04:27.173 --> 00:04:29.843
+Sonra aynısını arka panelde yapın.
+
+58
+00:04:31.567 --> 00:04:35.679
+Büzgü oranını, bolluğun daha kısa bir kenara
+dikildiği yerde kullanın:
+
+59
+00:04:35.719 --> 00:04:39.557
+kemere dikilen etek, kol başı, fırfır.
+
+60
+00:04:39.597 --> 00:04:45.327
+Elastic'i kendiliğinden toplanması gereken manşet,
+bel ve etek uçları için kullanın.
+
+61
+00:04:54.800 --> 00:04:59.270
+Pens, pili ve kat çizgileri düz bir panele biçim
+verir.
+
+62
+00:04:59.310 --> 00:05:04.070
+Bu ders yine sıfır beş, dress proje dosyasından
+başlıyor.
+
+63
+00:05:04.110 --> 00:05:07.570
+Edit Pattern'a, sonra Frame Pattern'a tıklayın.
+
+64
+00:05:07.700 --> 00:05:12.550
+Dart aracı bir kenardan kama biçiminde bir parça
+keser ve iki kenarını birbirine diker.
+
+65
+00:05:12.590 --> 00:05:17.960
+Genişlik ve uzunluk aracın seçeneklerindedir: üç
+santimetre genişlik, on santimetre uzunluk.
+
+66
+00:05:18.000 --> 00:05:22.533
+Ön kol oyuntusuna, koltuk altının biraz üstüne, iki
+tarafta da tıklayın.
+
+67
+00:05:22.633 --> 00:05:27.733
+Simulate'e tıklayın. Her pens kol oyuntusundan üç
+santimetre alır.
+
+68
+00:05:27.773 --> 00:05:32.133
+Seams panelinde iki pens dikişinin kendi simgesi
+vardır.
+
+69
+00:05:45.400 --> 00:05:48.772
+Pensi, panelin yalnızca bir kenarda fazla uzun
+olduğu yerde kullanın:
+
+70
+00:05:48.812 --> 00:05:53.333
+göğüste, belde, kürek kemiğinde ya da dirsekte.
+
+71
+00:05:53.433 --> 00:05:58.643
+Pleat aracı kumaşı bir kenarda kendi üzerine katlar
+ve katı orada diker.
+
+72
+00:05:58.683 --> 00:06:03.043
+Inverted Box'ı seçin ve intake değerini üç
+santimetre yapın.
+
+73
+00:06:03.083 --> 00:06:05.423
+Ön yakanın ortasına tıklayın.
+
+74
+00:06:05.463 --> 00:06:08.521
+Pilinin her yarısı kendi payını kenardan alır ve
+
+75
+00:06:08.561 --> 00:06:12.467
+kat çizgileri panelin içine on beş santimetre
+uzanır.
+
+76
+00:06:12.567 --> 00:06:20.187
+Simulate'e tıklayın. Pili yakada dikilerek
+kapatılmıştır; altında kumaş açılmakta serbesttir.
+
+77
+00:06:25.800 --> 00:06:28.850
+Kat çizgisi, bir panelin içindeki kırımdır.
+
+78
+00:06:28.890 --> 00:06:35.180
+Internal Line'ı seçin, Fold Line'ı açın ve açıyı yüz
+yirmi derecede bırakın.
+
+79
+00:06:35.220 --> 00:06:39.300
+Çizginin iki ucuna arka panelde tıklayın ve Enter'a
+basın.
+
+80
+00:06:39.400 --> 00:06:43.740
+Simulate'e tıklayın ve arkaya bakın: kumaş çizgi
+boyunca kırılır.
+
+81
+00:06:43.780 --> 00:06:47.910
+Kat çizgilerini ütülü kırımlar ve devrilen yakalar
+için kullanın.
+
+82
+00:06:47.950 --> 00:06:55.020
+Fold Line kapalıyken iç çizgi, panele bir şey dikmek
+için bir yerdir; örneğin bir cep.
+
+83
+00:07:10.867 --> 00:07:13.727
+Cepler, katmanlar ve düğmeler.
+
+84
+00:07:13.767 --> 00:07:18.267
+Bu ders sıfır beş, dress proje dosyasından başlıyor.
+
+85
+00:07:18.307 --> 00:07:21.667
+Edit Pattern'a, sonra Frame Pattern'a tıklayın.
+
+86
+00:07:21.933 --> 00:07:25.123
+Bu dosyada iki panel de hâlâ seçili.
+
+87
+00:07:25.163 --> 00:07:30.373
+Seçimi temizlemek için boş masaya, sonra ön panelin
+içine tıklayın.
+
+88
+00:07:30.413 --> 00:07:36.073
+Panels bölümünde Add Patch Pocket üç biçim sunar:
+Square'i seçin.
+
+89
+00:07:36.113 --> 00:07:39.043
+Önün üzerinde yeni bir panel belirir.
+
+90
+00:07:39.083 --> 00:07:44.023
+Yanlarından ve altından öne dikilidir, üstü açıktır.
+
+91
+00:07:44.167 --> 00:07:48.497
+Cep seçili olduğu için Panels bölümü onun ayarlarını
+gösterir.
+
+92
+00:07:48.537 --> 00:07:53.897
+Layer'a bakın: elbise sıfırıncı katmanda, cep
+birinci katmanda.
+
+93
+00:07:53.937 --> 00:07:56.592
+Daha yüksek katman vücuttan daha dışarıda başlar;
+
+94
+00:07:56.632 --> 00:08:00.897
+böylece cep ön panelin içinde değil dışında başlar.
+
+95
+00:08:00.937 --> 00:08:04.827
+Üste giyilen her parça daha yüksek bir katman ister.
+
+96
+00:08:05.000 --> 00:08:10.130
+Simulate'e tıklayın. Cep ön panelin üzerinde durur
+ve onunla birlikte hareket eder.
+
+97
+00:08:21.700 --> 00:08:23.300
+Şimdi düğmeler.
+
+98
+00:08:23.340 --> 00:08:27.200
+Dikiş kalıcı olarak kapalıdır; düğmeler açılabilir.
+
+99
+00:08:27.240 --> 00:08:33.960
+Önce bir omzun dikişini kaldırın: kenara, sonra
+Seams panelindeki satırının X'ine tıklayın.
+
+100
+00:08:34.067 --> 00:08:38.117
+Ön omuz kenarına tıklayın, sonra Shift ile arka omuz
+kenarına tıklayın.
+
+101
+00:08:38.157 --> 00:08:43.347
+Pattern Tools panelinde, Active Edge altında Add
+Buttons / Zipper'a tıklayın.
+
+102
+00:08:43.387 --> 00:08:46.759
+İki kenar seçiliyken düğmeler birinci kenara,
+
+103
+00:08:46.799 --> 00:08:51.067
+ilikler ikinci kenara gelir ve iki kenarı bir arada
+tutar.
+
+104
+00:08:51.107 --> 00:08:53.527
+Burada iki düğme yeter.
+
+105
+00:08:53.967 --> 00:08:57.547
+Simulate'e tıklayın: omuz düğmelerde tutulur.
+
+106
+00:08:57.587 --> 00:09:01.007
+Simulation panelinde artık bir Closures kutusu var.
+
+107
+00:09:01.047 --> 00:09:07.457
+Open'a tıklayın: elbise başlangıç konumundan yeniden
+oturtulur ve bu kez o omzu tutan bir şey yoktur.
+
+108
+00:09:07.497 --> 00:09:11.557
+Buttoned'a tıklayın, düğmeler kapalı olarak yeniden
+oturtulur.
+
+109
+00:09:15.133 --> 00:09:21.953
+Yalnızca bir kenar seçiliyken düğmeler süstür: Build
+Details ile çizilir ve hiçbir şeyi tutmaz.
+
+110
+00:09:21.993 --> 00:09:25.123
+Tutmaları için ikinci kenar gerekir.
+
+111
+00:09:28.267 --> 00:09:31.777
+Fermuar, bir kısmı açılabilen bir dikiştir.
+
+112
+00:09:31.817 --> 00:09:38.147
+Elbisede fermuar yok; bu yüzden bu ders fermuarlı
+ceketi olan Cyber adlı hazır kıyafeti kullanıyor.
+
+113
+00:09:38.187 --> 00:09:42.997
+Karakteri seçin, kıyafeti seçin ve Dress Character'a
+tıklayın.
+
+114
+00:09:47.400 --> 00:09:51.000
+Kumaş yerine oturunca Simulation paneline bakın.
+
+115
+00:09:51.040 --> 00:09:58.070
+Closures kutusu ceketin fermuarını üç düğmeyle
+gösterir: kapalı, yarı açık ve açık.
+
+116
+00:09:58.667 --> 00:10:00.297
+Ortadakine tıklayın.
+
+117
+00:10:00.337 --> 00:10:04.177
+Kıyafet başlangıç konumundan yeniden oturtulur;
+
+118
+00:10:04.217 --> 00:10:09.077
+bu kez fermuarın yalnızca alt yarısı kapalıdır:
+ceketin üst yarısı açılır.
+
+119
+00:10:10.667 --> 00:10:13.627
+Şimdi üçüncü düğme, tamamen açık.
+
+120
+00:10:13.667 --> 00:10:18.125
+Bu, bu sürümün bilinen bir sorunudur: ön parçaları
+bir arada tutan bir şey
+
+121
+00:10:18.165 --> 00:10:23.097
+kalmayınca ceket oturtulurken omuzlardan kayar ve ön
+parçalar çaprazlanır.
+
+122
+00:10:23.137 --> 00:10:26.333
+Tamamen açık fermuara güvenmeyin.
+
+123
+00:10:26.433 --> 00:10:30.132
+Düzeltmek için kapalı düğmesine tıklayın: kıyafet
+başlangıç
+
+124
+00:10:30.172 --> 00:10:34.943
+konumundan yeniden dikilir ve oturur, ceket yeniden
+omuzlardadır.
+
+125
+00:10:34.983 --> 00:10:38.500
+Kullanılacak durumlar kapalı ve yarı açıktır.
+
+126
+00:10:38.600 --> 00:10:42.550
+Fermuar giysinin bir durumudur, bir animasyon
+değildir.
+
+127
+00:10:42.590 --> 00:10:49.160
+Her değişiklik oturtmayı yeniden başlatır ve anahtar
+kare verilemez: bir bake'in tek bir durumu vardır.
+
+128
+00:10:52.300 --> 00:10:57.640
+Üst dikiş, biye kordonu ve biye, bir giysiyi
+dikilmiş gösteren detaylardır.
+
+129
+00:10:57.680 --> 00:11:02.100
+Bu ders sıfır beş, dress proje dosyasından başlıyor.
+
+130
+00:11:02.140 --> 00:11:05.520
+Edit Pattern'a, sonra Frame Pattern'a tıklayın.
+
+131
+00:11:05.767 --> 00:11:08.527
+Üst dikiş, bir kenar boyunca giden ipliktir.
+
+132
+00:11:08.567 --> 00:11:12.107
+Önün etek ucuna tıklayın, Shift ile arkanın etek
+ucuna tıklayın
+
+133
+00:11:12.147 --> 00:11:15.427
+ve Seams bölümünde Topstitch Edge'e tıklayın.
+
+134
+00:11:15.467 --> 00:11:20.357
+Diyalog sıra sayısını, kenardan uzaklığı ve dikiş
+boyunu belirler.
+
+135
+00:11:20.397 --> 00:11:23.300
+Altı milimetrede iki sırayı bırakın.
+
+136
+00:11:23.400 --> 00:11:26.330
+Piping, bir dikişin içine dikilen kordondur.
+
+137
+00:11:26.370 --> 00:11:32.930
+Dikişini işaretlemek için bir yan kenara, sonra o
+satırın dişlisine tıklayın: bu, dikişin stilidir.
+
+138
+00:11:32.970 --> 00:11:35.290
+Piping'i üç milimetre yapın.
+
+139
+00:11:35.330 --> 00:11:38.200
+Sonra diğer yan dikiş için aynısını yapın.
+
+140
+00:11:38.300 --> 00:11:41.760
+Biye, ham bir kenarın etrafına katlanan şerittir.
+
+141
+00:11:41.800 --> 00:11:46.044
+Ön yakaya tıklayın ve Pattern Tools panelinde,
+Active Edge altında Binding'e tıklayın,
+
+142
+00:11:46.084 --> 00:11:49.230
+on iki milimetre genişlikte.
+
+143
+00:11:49.270 --> 00:11:54.320
+Şerit gerçek bir paneldir: kenara dikilir ve
+elbiseyle birlikte simüle edilir.
+
+144
+00:11:54.360 --> 00:11:56.990
+Arka yaka için aynısını yapın.
+
+145
+00:11:57.133 --> 00:12:00.963
+Biyelerin yakalara oturması için Simulate'e
+tıklayın.
+
+146
+00:12:01.003 --> 00:12:03.670
+Bu sürümde bu giydirme her zaman tutmuyor:
+
+147
+00:12:03.710 --> 00:12:09.113
+çekimlerimizden birinde elbise bir omuzdan kaydı ve
+panelde bir uyarı göründü.
+
+148
+00:12:09.153 --> 00:12:13.163
+Böyle olursa Reset'e tıklayıp yeniden simüle edin.
+
+149
+00:12:13.600 --> 00:12:18.700
+İplik ve kordon simüle edilmez: kumaşın şu anki
+biçimi üzerine kurulur.
+
+150
+00:12:18.740 --> 00:12:22.740
+Duraklatın ve Output panelinde Build Details'e
+tıklayın.
+
+151
+00:12:22.780 --> 00:12:26.420
+Görmek için görünümü Material Preview'a alın.
+
+152
+00:12:26.767 --> 00:12:29.847
+Detaylar küçüktür; tekerlekle yaklaşın.
+
+153
+00:12:29.887 --> 00:12:33.237
+Etek ucunda iki sıra iplik.
+
+154
+00:12:41.233 --> 00:12:44.423
+Yan dikişte: kordon.
+
+155
+00:12:54.900 --> 00:12:57.980
+Yakada ise: biye şeridi.
+
+156
+00:12:58.020 --> 00:13:01.546
+Bu sürümde, bu kavisli yakada düz yatmıyor:
+
+157
+00:13:01.586 --> 00:13:05.490
+omuzlara yakın yerde elbiseden ayrı duruyor.
+
+158
+00:13:10.500 --> 00:13:13.680
+Detaylar, üzerine kuruldukları biçime aittir.
+
+159
+00:13:13.720 --> 00:13:19.060
+Yeniden simüle ettikten ya da kalıbı değiştirdikten
+sonra Build Details'e yeniden tıklayın.
+
+160
+00:13:22.367 --> 00:13:27.187
+Renk seçenekleri ve baskılar elbisenin nasıl
+durduğunu değil, nasıl göründüğünü değiştirir.
+
+161
+00:13:27.227 --> 00:13:31.827
+Bu ders sıfır beş, dress proje dosyasından başlıyor.
+
+162
+00:13:31.867 --> 00:13:35.747
+Baskı, aynı klasördeki print sun görselidir.
+
+163
+00:13:35.787 --> 00:13:42.357
+Renkleri görmek için görünümü Material Preview'a
+alın, Edit Pattern'a ve Simulate'e tıklayın.
+
+164
+00:13:42.867 --> 00:13:46.317
+Colorway, giysinin renklerinin adlandırılmış bir
+takımıdır.
+
+165
+00:13:46.357 --> 00:13:50.397
+Fabrics panelinde, Colorways kutusundaki Add'e
+tıklayın.
+
+166
+00:13:50.437 --> 00:13:55.733
+Şimdiki renkler Original olarak saklanır; bir kopya
+yapılır ve gösterilir.
+
+167
+00:13:55.833 --> 00:13:58.853
+Şimdi değiştirdikleriniz o kopyaya aittir.
+
+168
+00:13:58.893 --> 00:14:04.743
+Kumaşı dişlisiyle açın, Colour'a tıklayın, başka bir
+renk seçin ve OK'e tıklayın.
+
+169
+00:14:04.783 --> 00:14:10.433
+Kumaşta yapılan bir düzenleme giysiyi yeniden kurar;
+elbise baştan yeniden giydirilir.
+
+170
+00:14:10.473 --> 00:14:16.383
+Simülasyon kapalıyken elbise düz panellere döner ve
+onu yeniden simüle edersiniz.
+
+171
+00:14:16.867 --> 00:14:18.767
+Simülasyonu duraklatın.
+
+172
+00:14:18.807 --> 00:14:22.157
+Original'a tıklayın, ilk renkler geri gelir.
+
+173
+00:14:22.197 --> 00:14:26.007
+Yeni colorway'e tıklayın, elbise yeniden değişir.
+
+174
+00:14:26.047 --> 00:14:31.927
+Render All, sahne kamerasını her colorway için bir
+kez, yanındaki klasöre render eder.
+
+175
+00:14:31.967 --> 00:14:36.347
+Sahnede bir kamera gerekir; bu derste
+çalıştırılmıyor.
+
+176
+00:14:36.700 --> 00:14:38.340
+Şimdi baskı.
+
+177
+00:14:38.380 --> 00:14:40.350
+Graphic aracını seçin.
+
+178
+00:14:40.390 --> 00:14:44.260
+Seçeneklerinde Open'a tıklayın ve görseli seçin.
+
+179
+00:14:45.000 --> 00:14:51.150
+Bu sürümde kalıp penceresi artık açtığınız resmi
+gösterir ve kalıp araçları kaybolur.
+
+180
+00:14:51.190 --> 00:14:55.260
+Bu sizin hatanız değil, eklentinin bir kusurudur.
+
+181
+00:14:55.300 --> 00:14:58.934
+O pencerenin başlığında, görselin adının yanındaki
+X'e tıklayın:
+
+182
+00:14:58.974 --> 00:15:03.200
+kalıp geri gelir ve Graphic aracı görseli tutmaya
+devam eder.
+
+183
+00:15:03.240 --> 00:15:06.967
+Kalıbın tamamını yeniden görmek için Frame Pattern'a
+tıklayın.
+
+184
+00:15:07.067 --> 00:15:13.033
+Genişliği on sekiz santimetre yapın, sonra ön
+panelde baskının olacağı yere tıklayın.
+
+185
+00:15:13.133 --> 00:15:15.423
+Baskı panele aittir.
+
+186
+00:15:15.463 --> 00:15:18.273
+Kalıpta ve giyside görünür.
+
+187
+00:15:18.313 --> 00:15:25.267
+Yeni açtığınız bir dosyada önce bir kez simüle edin:
+o zamana kadar baskı yalnızca kalıpta görünür.
+
+188
+00:15:25.367 --> 00:15:27.927
+Bu sürümde bilinen bir sorun var.
+
+189
+00:15:27.967 --> 00:15:33.227
+Original'a yeniden tıklayın: kalıbın rengi değişir,
+ama elbise değişmez.
+
+190
+00:15:33.267 --> 00:15:39.507
+Baskı taşıyan bir kumaş, giyside, baskı
+yerleştirildiği andaki rengini korur.
+
+191
+00:15:39.547 --> 00:15:44.157
+Bu yüzden bir kumaşın renklerini, üzerine ilk
+baskıyı koymadan önce seçin.
+
+192
+00:15:44.197 --> 00:15:48.767
+Yeni colorway'e tıklayın; kalıp ve giysi yeniden
+uyuşur.
+
+193
+00:15:51.733 --> 00:15:56.763
+İki harita giysinin nasıl oturduğunu gösterir; beden
+aralığı ise kalıbı bedenlere çevirir.
+
+194
+00:15:56.803 --> 00:16:01.403
+Bu ders sıfır beş, dress proje dosyasından başlıyor.
+
+195
+00:16:01.443 --> 00:16:05.633
+Edit Pattern'a ve Frame Pattern'a, sonra Simulate'e
+tıklayın.
+
+196
+00:16:05.733 --> 00:16:10.013
+Simulation panelinde, Display altında Strain'e
+tıklayın.
+
+197
+00:16:10.053 --> 00:16:12.516
+Kumaş, kalıbına göre ne kadar gerildiğine
+
+198
+00:16:12.556 --> 00:16:16.203
+göre renklenir ve görünümde bir gösterge belirir.
+
+199
+00:16:16.243 --> 00:16:21.963
+Gösterge en büyük gerilmeyi ve kumaşın yüzde doksan
+beşinin altında kaldığı değeri verir.
+
+200
+00:16:22.003 --> 00:16:27.573
+Kırmızı, kumaşın en çok çekildiği yerdir: bu
+elbisede göğüs hizası.
+
+201
+00:16:28.033 --> 00:16:35.833
+Fit'e tıklayın. Kumaşın vücuda değdiği yerde yeşil
+oturuyor, sarı dar, kırmızı çok dar demektir.
+
+202
+00:16:35.873 --> 00:16:41.473
+Vücuda değmediği yerde mavidir: yakınsa açık mavi,
+bolsa koyu mavi.
+
+203
+00:16:41.513 --> 00:16:43.873
+Gösterge her birinin payını verir.
+
+204
+00:16:43.913 --> 00:16:49.583
+Bu haritaları bir kılavuz olarak okuyun: bir
+ölçümden değil, simülasyondan gelirler.
+
+205
+00:16:49.733 --> 00:16:54.093
+Şimdi bedenler. Kumaşı yeniden görmek için Fabric'e
+tıklayın.
+
+206
+00:16:54.133 --> 00:16:57.673
+Garment panelinde Add Size Range'e tıklayın.
+
+207
+00:16:57.713 --> 00:17:05.703
+Diyalog beden adlarını ve temel bedeni gösterir:
+kalıbın şu an çizildiği beden. M olarak bırakın.
+
+208
+00:17:05.900 --> 00:17:09.040
+Panelde artık her beden için bir düğme var.
+
+209
+00:17:09.080 --> 00:17:15.860
+XL'e tıklayın: her panel temel bedenden büyütülür ve
+giysi o bedende yeniden oturtulur.
+
+210
+00:17:15.900 --> 00:17:19.510
+Kalıp diğer bedenleri ince çizgilerle gösterir.
+
+211
+00:17:19.550 --> 00:17:22.838
+Karakter aynı kalır; bu yüzden elbise daha boldur:
+
+212
+00:17:22.878 --> 00:17:27.110
+Fit'e tıklayın, M'dekinden daha az kırmızı ve sarı
+vardır.
+
+213
+00:17:30.667 --> 00:17:33.387
+Temel bedene dönmek için M'e tıklayın.
+
+214
+00:17:33.427 --> 00:17:36.537
+Varsayılan olarak noktalar bir beden tablosunu
+izler.
+
+215
+00:17:36.577 --> 00:17:39.987
+Kendi kuralını vermek için bir noktayı seçin.
+
+216
+00:17:43.267 --> 00:17:45.922
+Son ders dışarı almakla ilgili:
+
+217
+00:17:45.962 --> 00:17:49.977
+son mesh'in diğer seçenekleri ve dosya olarak kalıp.
+
+218
+00:17:50.017 --> 00:17:54.047
+Sıfır beş, dress proje dosyasından başlıyor.
+
+219
+00:17:54.087 --> 00:17:59.817
+Kalıbın tamamını görmek için Edit Pattern'in
+yanındaki büyüteç olan Frame Pattern'e tıklayın.
+
+220
+00:18:00.500 --> 00:18:05.460
+Output panelinde Quads'ı açın ve Create Final Mesh'e
+tıklayın.
+
+221
+00:18:05.500 --> 00:18:11.380
+Kalıp, iplik yönü boyunca kare bir ızgarada yeniden
+mesh'lenir ve her hücre bir dörtgen olur.
+
+222
+00:18:11.420 --> 00:18:14.510
+Eğri kenarlar boyunca bazı üçgenler kalır.
+
+223
+00:18:14.550 --> 00:18:17.470
+Wireframe'de ızgarayı görebilirsiniz.
+
+224
+00:18:24.067 --> 00:18:25.867
+İki seçenek daha.
+
+225
+00:18:25.907 --> 00:18:31.347
+Visual Subdivision son mesh'i yumuşatır; simüle
+edilmiş detay eklemez.
+
+226
+00:18:31.387 --> 00:18:34.243
+Simulation panelindeki Auto Substeps ise karakterin
+
+227
+00:18:34.283 --> 00:18:38.147
+hızlı hareket ettiği yerde bake'in alt adımlarını
+artırır.
+
+228
+00:18:38.187 --> 00:18:41.512
+Amacı ellerin ve ayakların kumaşın içinden geçmesini
+önlemektir;
+
+229
+00:18:41.552 --> 00:18:45.087
+yine de hareketin en hızlı olduğu yerde bake'i
+kontrol edin.
+
+230
+00:18:45.400 --> 00:18:47.070
+Şimdi kalıp.
+
+231
+00:18:47.110 --> 00:18:49.210
+Export Pattern'a tıklayın.
+
+232
+00:18:49.250 --> 00:18:52.250
+Dosya tarayıcı üç biçim sunar.
+
+233
+00:18:52.290 --> 00:18:56.570
+Cloth Designer dosyası her şeyi saklar, yeniden içe
+almak için.
+
+234
+00:18:56.610 --> 00:19:00.200
+DXF kalıp programları ve kesiciler içindir.
+
+235
+00:19:00.240 --> 00:19:03.190
+SVG gerçek boyutta yazdırılır.
+
+236
+00:19:03.230 --> 00:19:08.800
+DXF'i seçin: dikilen kenarlara ve serbest kenarlara
+dikiş payı eklenebilir.
+
+237
+00:19:08.840 --> 00:19:11.000
+Bir ad yazın ve dışa aktarın.
+
+238
+00:19:11.100 --> 00:19:16.540
+Bir kalıbı içe almak için New Garment'ın yanındaki
+içe aktarma düğmesine tıklayın ve dosyayı seçin.
+
+239
+00:19:16.580 --> 00:19:21.565
+DXF yalnızca dış hatları taşır: parçalar dikişsiz
+yeni bir giysi olarak gelir ve karakterin
+
+240
+00:19:21.605 --> 00:19:26.230
+çevresine yerleştirilir; düzenlenmeye ve dikilmeye
+hazırdır.
+
+241
+00:19:26.270 --> 00:19:29.467
+Dışa aktardığınız elbise hâlâ yerindedir.
+
+242
+00:19:29.567 --> 00:19:32.377
+İleri dersler burada bitiyor.
+
+243
+00:19:32.417 --> 00:19:37.237
+Bu videolarla gelen özellik haritası her aracın
+nerede gösterildiğini listeler.
+

@@ -3,363 +3,203 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cloth Designer</title>
-<meta name="description" content="Draw sewing patterns in Blender, sew their edges and simulate the garment on the GPU. 74 outfits and 54 garments dress a character in one click; every one is a pattern you can open and change.">
-<meta property="og:title" content="Cloth Designer: sewing patterns and GPU cloth inside Blender">
-<meta property="og:description" content="Draw the pattern. Sew it. Drape it.">
+<title>Cloth Designer: sewing patterns and GPU cloth for Blender</title>
+<meta name="description" content="A pattern window and a GPU cloth solver inside Blender. Draw garment pieces in real centimetres, sew their edges, simulate them on your character. 74 outfits and 54 garments, each an editable pattern.">
+<meta property="og:title" content="Cloth Designer for Blender">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Draw the pattern, sew it, simulate it on your character.">
 <meta property="og:image" content="https://blenderprocedural.github.io/cloth-designer/images/store/featured.jpg">
 <script>
-// In the store's iframe (or with ?embed=1) the page is laid out 832 px wide and zoomed to the frame width,
-// so its height is a fixed multiple of its width and the iframe's aspect-ratio always fits it.
+// The page is laid out 832 px wide, the store's column, and zoomed to the frame, so its height is a fixed multiple
+// of its width and the iframe's aspect-ratio always fits. On its own address it grows to 1248 px; phones get one column.
 (function () {
-  if (window.self === window.top && !/[?&]embed=1/.test(location.search)) return;
-  var html = document.documentElement;
-  html.classList.add('framed');
-  function fit() { html.style.zoom = (window.innerWidth / 832).toFixed(4); }
+  var h = document.documentElement, framed = window.self !== window.top || /[?&]embed=1/.test(location.search);
+  if (framed) h.classList.add('framed');
+  function fit() {
+    var w = window.innerWidth, narrow = !framed && w < 700;
+    h.classList.toggle('narrow', narrow);
+    h.classList.toggle('wide', !framed && w > 1280);
+    h.style.zoom = narrow ? 1 : (framed ? w / 832 : Math.min((w - 16) / 832, 1.5)).toFixed(4);
+  }
   fit();
   window.addEventListener('resize', fit);
 })();
 </script>
-<link rel="stylesheet" href="assets/style.css?v=4">
-<script src="release.js?v=4"></script>
+<link rel="preload" href="fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=6">
+<script src="release.js?v=6"></script>
 </head>
 <body>
 
-<header class="hero">
-  <video data-src="media/hero.mp4?v=2" poster="media/hero.jpg?v=2" muted loop playsinline preload="none" width="1280" height="720" aria-label="Pattern pieces of a coat are drawn on pattern paper, red seam lines join their edges, and the name Cloth Designer appears above them"></video>
+<header class="f grey cover">
+  <h1 class="sr">Cloth Designer</h1>
+  <div class="m">
+    <video data-src="media/cover.mp4?v=6" poster="media/cover.jpg?v=6" width="832" height="940" muted loop playsinline preload="none" aria-label="A dancer in a crimson silk dress turns in front of the words Cloth Designer"></video>
+    <p class="line">Sewing patterns and GPU&nbsp;cloth for Blender. Draw the pieces, sew them, put them on your character.</p>
+    <p class="foot small">Version <span data-release="version">1.7.2</span><br>Blender 4.5 LTS, 5.2&nbsp;LTS and 5.3</p>
+  </div>
 </header>
 
-<section class="paper intro">
-  <div class="wrap">
-    <h1><span class="sr">Cloth Designer. </span>Draw the pattern. Sew it. Drape it.</h1>
-    <p class="lede">Cloth Designer is a garment workshop inside Blender. You draw sewing patterns in a 2D window, sew their edges together, and a cloth solver on your NVIDIA GPU closes the seams around your character. 74 outfits and 54 single garments are ready to wear, and each of them is a pattern you can open and change.</p>
-    <div class="acts">
-      <a href="#outfits">See the 74 outfits</a>
-      <a class="second" href="docs.html">Documentation</a>
-    </div>
-
-    <div class="label">
-      <table>
-        <thead><tr><th>Blender</th><th>System</th><th>Outfits</th><th>Garments</th><th>Fabrics</th><th>Install</th></tr></thead>
-        <tbody><tr>
-          <td data-h="Blender">4.5 LTS<br>5.2 LTS<br>5.3</td>
-          <td data-h="System">Windows<small>NVIDIA GPU</small></td>
-          <td data-h="Outfits"><span class="num">74</span><small>one click</small></td>
-          <td data-h="Garments"><span class="num">54</span><small>single pieces</small></td>
-          <td data-h="Fabrics"><span class="num">12</span><small>9 surfaces</small></td>
-          <td data-h="Install">One zip<small>works offline</small></td>
-        </tr></tbody>
-      </table>
+<section class="f grey say">
+  <div class="w">
+    <p class="big">Every garment on this page began as flat pieces, sewn edge to edge and simulated on a body, inside Blender.</p>
+    <div class="cols">
+      <div>
+        <p>Cloth Designer adds a pattern window and a cloth solver to Blender. Draw the pieces in real centimetres, click the edges that belong together, and your NVIDIA card closes the seams round the character.</p>
+        <p style="margin-top:14px">Or press one button. 74 outfits and 54 single garments are ready to wear, and each of them is a pattern you can open and change.</p>
+        <p class="go"><a href="#wardrobe">The 74 outfits</a><a href="docs.html">Documentation</a></p>
+      </div>
+      <dl class="facts">
+        <div><dt>Blender</dt><dd>4.5 LTS, 5.2 LTS, 5.3</dd></div>
+        <div><dt>System</dt><dd>Windows, 64-bit</dd></div>
+        <div><dt>Card</dt><dd>NVIDIA, with a current driver</dd></div>
+        <div><dt>Install</dt><dd>One zip, <span data-release="size">153 MB</span>. Works offline</dd></div>
+        <div><dt>Licence</dt><dd>GPL-3.0-or-later</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<section class="band paper" style="padding-top:0" id="promo" data-film data-yt="" data-file="media/promo_film.mp4?v=5" data-title="Cloth Designer film" hidden>
-  <div class="wrap">
-    <h2>The film.</h2>
-    <div class="film">
-      <img src="media/promo.jpg?v=5" width="1280" height="720" loading="lazy" alt="The name Cloth Designer above the flat pattern pieces of a coat, red seam lines joining their edges">
-      <button type="button">Play the film</button>
-    </div>
-    <p class="note">A minute and a half, with sound. The film loads once you press the button. The garments are Cycles renders of simulated cloth. The scenes in the Blender window are recorded with version 1.7.2 and sped up.</p>
+<section class="f dark" id="film" aria-label="The film">
+  <div class="m film" data-film="media/film.mp4?v=6">
+    <img src="media/film.jpg?v=6" width="832" height="468" alt="Three dancers in clothes made with the add-on">
+    <button class="play top" type="button"><span><svg viewBox="0 0 34 38" aria-hidden="true"><path d="M2 1l30 18L2 37z"/></svg><b>Play the film</b><span>2:05, with sound</span></span></button>
   </div>
 </section>
 
-<section class="band studio">
-  <div class="wrap">
-    <h2>From flat panels to a garment that hangs.</h2>
-    <div class="shot">
-      <video data-src="media/sew.mp4?v=2" poster="media/sew.jpg?v=2" muted loop playsinline preload="none" width="1280" height="720" aria-label="The flat panels of a trench coat close round a mannequin and settle; then a tiered skirt drapes"></video>
-    </div>
-    <div class="steps">
-      <div><i>1</i><b>Draw it flat</b><p>Panels are polygons and Bezier curves in real centimetres, with darts, pleats, internal lines, a grain line and a seam allowance.</p></div>
-      <div><i>2</i><b>Sew it</b><p>Click an edge, then the edge it joins. Partial seams, tacks, zippers and buttons are seams too, and a seam warns you when its two sides differ in length.</p></div>
-      <div><i>3</i><b>Drape it</b><p>Press Simulate. The seams close one garment layer after the other, then gravity comes in and the cloth settles on the body.</p></div>
-    </div>
+<section class="f red table" id="table">
+  <div class="w">
+    <div class="pick" role="tablist" aria-label="Outfits of the film"></div>
+    <h2></h2>
+    <svg id="pieces" role="img" aria-label="The pattern pieces, laid flat"></svg>
+    <div class="read"><p></p><p class="small"></p></div>
   </div>
 </section>
 
-<section class="band paper" id="film" data-film data-yt="" data-file="media/tutorial_film.mp4?v=4" data-title="Cloth Designer tutorial" hidden>
-  <div class="wrap">
-    <h2>The tutorial, start to finish.</h2>
-    <p class="say">Four chapters recorded in Blender: dress a character, draw your own pattern, closures and colours and the final mesh, then an animation.</p>
-    <div class="film">
-      <img src="media/tutorial.jpg?v=4" width="1280" height="720" loading="lazy" alt="Blender with the Cloth Designer tab: a character wearing a hoodie and joggers, the pattern window beside it">
-      <button type="button">Play the tutorial</button>
+<section class="f dark make">
+  <div class="m"><video data-src="media/make.mp4?v=6" poster="media/make.jpg?v=6" width="832" height="468" muted loop playsinline preload="none" aria-label="Pattern pieces are drawn, fly to a figure, are sewn together with orange threads and become a hoodie and joggers that dance" id="make"></video></div>
+  <div class="w">
+    <div class="three" id="steps">
+      <div class="is"><i></i><h3>Draw</h3><p>Panels are polygons and Bezier curves, with darts, pleats, internal lines, a grain line and a seam allowance.</p></div>
+      <div><i></i><h3>Sew</h3><p>Click an edge, then the edge it joins. A seam warns you when its two sides differ in length.</p></div>
+      <div><i></i><h3>Simulate</h3><p>The seams close one layer after the other, gravity comes in, and the clothes follow the dance.</p></div>
     </div>
-    <p class="note">Four minutes, with sound. The film loads once you press the button. While cloth simulates, it shows one simulated frame per video frame: that is not the speed on your screen. The measured times are further down.</p>
+    <p class="note small">From the film. The drawing and the flight of the pieces to the body are animated for it. The sewing and the dance are the add-on’s simulation, played back from its cache.</p>
   </div>
 </section>
 
-<section class="band paper">
-  <div class="wrap">
-    <h2>Dress a character in one click.</h2>
-    <p class="say">Select a character, pick an outfit from the picture gallery and press Dress Character. The character is measured, the outfit is drafted for its body, arranged around it and sewn.</p>
-    <div class="shot">
-      <video data-src="media/ui_dress.mp4?v=4" poster="media/ui_dress.jpg?v=4" muted loop playsinline preload="none" width="1280" height="720" aria-label="A recording of Blender: the outfit gallery opens, Streetwear is picked, Dress Character is pressed and the hoodie and joggers are sewn round the character"></video>
-    </div>
-    <p class="note">A recording of the add-on in Blender 5.3, the whole window. Every loop on paper on this page is one.</p>
-    <ul class="sewn">
-      <li>Works on a character you bring: an imported FBX, OBJ or glTF, a sculpt, a base mesh. T pose, A pose and poses in between are measured.</li>
-      <li>Rigged characters are dressed in their rest pose, and every visible mesh on the same armature collides with the cloth.</li>
-      <li>When a garment cannot close round a character, the panel says which part is in the way and at what height. It changes nothing in your scene.</li>
-      <li>A mannequin is built in for garments without a character, with fingers when you need them.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="band studio" id="outfits">
-  <div class="wrap">
-    <h2>74 outfits and 54 garments, every one a pattern.</h2>
-    <p class="say">These are the pictures of the add-on's own gallery. Click one in Blender and it is cut for your character.</p>
-    <div class="shot"><img src="images/outfits.jpg?v=3" width="1652" height="2992" loading="lazy" alt="The 74 outfits, each on the same mannequin: Casual, Summer, Sport, Winter, Street, Hero, Streetwear, Cyber, Puffer, Track Suit, Cyberpunk, Racing, Camping, Trench, Samurai, Gown, Gambeson, Overalls, Parka, Cloak, Bowling, Boho, Tactical, Techwear, Biker, Suit, School Uniform, Flight Suit, Hanfu, Qipao, Victorian, Maid, Tavern, Wasteland, Police, Officer, Scrubs, Chef, Site Worker, Sailor, Firefighter, Basketball, Football, Baseball, Martial Arts, Cheerleader, Dapper, Office, Bride, Ball Gown, Regency, Fifties, Gothic, Pajamas, Lounge, Seventies, Varsity, Cargo, Skater, Monk, Mage, Greek, Egyptian, Kaftan, Sherwani, Nomad, Cossack, Hanbok, Lehenga, Pirate, Western, Ranger, Knight, Royal"></div>
-    <div class="shot"><img src="images/garments.jpg?v=3" width="1652" height="2176" loading="lazy" alt="The 54 single garments, from a sleeveless top and a T-shirt to a trench coat, a kimono top, a plate carrier, a blazer, a qipao, a laced corset, a hooded poncho, a tunic, a stand collar coat, a waistcoat, a flare dress and a tabard"></div>
-    <p class="note">Cycles renders of the add-on's drapes, with scanned CC0 fabric textures added for the render. The scans are not part of the add-on; a dressed outfit shows the add-on's simpler fabric surfaces until you give it your materials.</p>
-  </div>
-</section>
-
-<section class="band paper">
-  <div class="wrap">
-    <h2>A pattern window with a sewer's tools.</h2>
-    <p class="say">The pattern lies beside the 3D view. Every length is a real length: drag a point or type an edge length and the garment on the body is remeshed and keeps its shape.</p>
-    <div class="shot">
-      <video data-src="media/ui_draw.mp4?v=4" poster="media/ui_draw.jpg?v=4" muted loop playsinline preload="none" width="1280" height="720" aria-label="A recording of Blender: the front of a slip dress is drawn as a polygon, its edges are bent, it is mirrored, the side seams and straps are sewn and the dress is simulated on the mannequin"></video>
-    </div>
-    <ul class="sewn">
-      <li><b>Panels:</b> polygon, rectangle, ellipse and Bezier; bend an edge, add internal lines and closed shapes inside a panel; linked mirror panels.</li>
-      <li><b>Darts and pleats:</b> knife, box and inverted box pleats; fold angles on seams and internal lines, so a collar starts turned over.</li>
-      <li><b>Sizes:</b> a size range graded from a size chart, with the other sizes drawn nested round the pattern.</li>
-      <li><b>From 3D:</b> draw pieces on the body with the 3D Pen, or flatten a Blender mesh with seam edges into panels of the cloth's real size.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="band paper" style="padding-top:0">
-  <div class="wrap">
-    <h2>Pull the cloth by hand while it simulates.</h2>
-    <p class="say">Simulate turns on Grab Cloth. Drag any place of the garment that does not sit right; while you hold it the wheel pulls it towards you or away, and Space pins it there.</p>
-    <div class="shot">
-      <video data-src="media/ui_grab.mp4?v=4" poster="media/ui_grab.jpg?v=4" muted loop playsinline preload="none" width="1280" height="720" aria-label="A recording of Blender: the hem of a simulated hoodie is pulled out with the mouse and pinned, then the pin is taken off and the cloth falls back"></video>
-    </div>
-    <div class="shot">
-      <video data-src="media/ui_maps.mp4?v=4" poster="media/ui_maps.jpg?v=4" muted loop playsinline preload="none" width="1280" height="720" aria-label="A recording of Blender: the garment is coloured by the Strain map and then by the Fit map, with the legend in the viewport"></video>
-    </div>
-    <ul class="sewn">
-      <li><b>Strain and Fit maps</b> colour the garment by how far the cloth is stretched against its cut pattern and by how tightly it sits on the body, live, with a legend in the viewport.</li>
-      <li><b>Preview and Final</b> particle distance: sew and arrange at 2 cm, then refine. A panel can have its own particle distance.</li>
-      <li>Pattern, seams, fabrics and the draped shape are saved in the .blend file.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="band studio">
-  <div class="wrap">
-    <h2>Sewn from flat panels, every one of them.</h2>
-    <p class="say">A lapel is a panel with a fold line. A hood is two panels and a seam. A puffer vest is a quilted layer that holds its pressure.</p>
-    <div class="pair">
-      <div class="shot"><video data-src="media/look.mp4?v=2" poster="media/look.jpg?v=2" muted loop playsinline preload="none" width="960" height="540" aria-label="Six outfits one after the other: Trench, Gown, Samurai, Boho, Cloak, Parka"></video></div>
-      <div class="shot"><video data-src="media/trio.mp4?v=2" poster="media/trio.jpg?v=2" muted loop playsinline preload="none" width="960" height="540" aria-label="Nine more outfits three at a time: Overalls, Bowling, Gambeson, Tactical, Puffer, Cyber, Cyberpunk, Streetwear, Hero"></video></div>
-    </div>
-    <div class="shot">
-      <video data-src="media/close.mp4?v=2" poster="media/close.jpg?v=2" muted loop playsinline preload="none" width="960" height="540" aria-label="Close views: the quilted channels of a puffer vest, the collar, lapels and belt of a trench coat, the hood of a cloak over a tunic"></video>
-    </div>
-    <ul class="sewn">
-      <li><b>Quilting and puff:</b> diamond, channel or square lines on any panel. A closed volume keeps its pressure when it is squeezed.</li>
-      <li><b>Hard parts:</b> buckles, snaps and studs ride on the cloth and keep it flat under them; a panel can be rigid, like a boot sole.</li>
-      <li><b>Finishing:</b> topstitching in the style a sewer gives that fabric, binding, piping, stay tape, patch pockets with flaps.</li>
-      <li><b>Layers:</b> each garment collides with the ones under it, and an outer garment waits until the inner one is sewn.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="band paper">
-  <div class="wrap">
-    <h2>A zipper is a seam. A colour is a colorway.</h2>
-    <p class="say">Closures work in the simulation: a zipper zipped part way, buttons held to their buttonholes, a hood up or down. Named sets of fabric, trim and thread colours are saved with the garment.</p>
-    <div class="shot">
-      <video data-src="media/ui_zip.mp4?v=4" poster="media/ui_zip.jpg?v=4" muted loop playsinline preload="none" width="1280" height="720" aria-label="A recording of Blender: the zipper of a jacket is opened half way and zipped up again while the cloth simulates"></video>
-    </div>
-    <div class="shot">
-      <video data-src="media/ui_colour.mp4?v=4" poster="media/ui_colour.jpg?v=4" muted loop playsinline preload="none" width="1280" height="720" aria-label="A recording of Blender: a second colorway is added to a jacket, its leather is given a new colour and the two colorways are switched"></video>
+<section class="f camel coat">
+  <div class="m">
+    <video data-src="media/camel.mp4?v=6" poster="media/camel.jpg?v=6" width="832" height="590" muted loop playsinline preload="none" aria-label="A dancer in a belted camel coat turns on camel paper"></video>
+    <div class="over">
+      <h2>It moves when your character moves.</h2>
+      <p>Bake Animation steps through your scene and simulates one frame for each of its frames. What stays is a copy of the garment that plays back without the add-on.</p>
+      <p>This coat is wool suiting with a leather belt, over poplin trousers, baked on a motion-capture dance.</p>
     </div>
   </div>
 </section>
 
-<section class="band paper" style="padding-top:0">
-  <div class="wrap">
-    <h2>A final mesh you can use anywhere.</h2>
-    <p class="say">Create Final Mesh makes an ordinary Blender mesh: quads along the grain, the fabrics' thickness, welded seams, stitch threads and a packed UV map at one texel density.</p>
-    <div class="shot">
-      <video data-src="media/ui_final.mp4?v=4" poster="media/ui_final.jpg?v=4" muted loop playsinline preload="none" width="1280" height="720" aria-label="A recording of Blender: Create Final Mesh is pressed and the jacket is shown in wireframe, a regular quad grid along the grain of each panel"></video>
-    </div>
-    <ul class="sewn">
-      <li><b>Patterns out:</b> DXF with cut line, sew line, notches, grain line and labels on their own layers, or SVG at 1:1 in millimetres for printing and cutting.</li>
-      <li><b>Patterns in:</b> DXF pattern files with a block per piece, and plain DXF drawings.</li>
-      <li><b>Colorways:</b> Render All renders the camera once per colorway.</li>
-      <li><b>Graphics:</b> print an image on a panel, move it, give it a glow; it stays on the final mesh and the baked cache.</li>
-    </ul>
+<section class="f dark" aria-label="Close-ups">
+  <div class="four">
+    <figure><video data-src="media/macro_stitch.mp4?v=6" poster="media/macro_stitch.jpg?v=6" width="416" height="416" muted loop playsinline preload="none" aria-label="Collar of a green jacket with a zipper and two rows of topstitching"></video><figcaption>A zipper, topstitched on both sides</figcaption></figure>
+    <figure><video data-src="media/macro_cuff.mp4?v=6" poster="media/macro_cuff.jpg?v=6" width="416" height="416" muted loop playsinline preload="none" aria-label="A sleeve ends in a ribbed cuff"></video><figcaption>A rib cuff on a fleece sleeve</figcaption></figure>
+    <figure class="inky"><video data-src="media/macro_buckle.mp4?v=6" poster="media/macro_buckle.jpg?v=6" width="416" height="416" muted loop playsinline preload="none" aria-label="A brass buckle on a leather belt over a camel coat"></video><figcaption>Buckles, snaps and studs ride on the cloth</figcaption></figure>
+    <figure><video data-src="media/macro_silk.mp4?v=6" poster="media/macro_silk.jpg?v=6" width="416" height="416" muted loop playsinline preload="none" aria-label="Folds of a crimson silk dress"></video><figcaption>Silk, light enough to lag behind the turn</figcaption></figure>
   </div>
 </section>
 
-<section class="band paper" style="padding-top:0">
-  <div class="wrap">
-    <h2>The garment follows a moving character.</h2>
-    <p class="say">Bake Animation steps through the scene's frame range, simulates one frame per scene frame and leaves a baked copy of the garment that plays back without the add-on.</p>
-    <div class="shot">
-      <video data-src="media/ui_bake.mp4?v=4" poster="media/ui_bake.jpg?v=4" muted loop playsinline preload="none" width="1280" height="720" aria-label="A recording of Blender: Bake Animation steps through the frames of a turning character in a gown, then the baked garment plays back"></video>
+<section class="f bone" id="wardrobe">
+  <div class="m"><video data-src="media/cut.mp4?v=6" poster="media/cut.jpg?v=6" width="832" height="468" muted loop playsinline preload="none" aria-label="The same dance in four outfits: a bone hoodie, a varsity jacket, an orange hoodie with cargo trousers, a blue hoodie"></video></div>
+  <div class="w">
+    <h2>The same dance in other clothes. There are 74 outfits.</h2>
+    <div class="cols" style="margin-top:26px">
+      <p>Pick a picture in the gallery and press Dress Character. Your character is measured, and the pattern is cut for that body, placed around it and sewn.</p>
+      <p>Replace swaps the outfit for another one. A quilted vest goes over a hoodie, a coat over a shirt: each garment collides with the ones under it.</p>
     </div>
-    <div class="shot">
-      <video data-src="media/dance.mp4?v=2" poster="media/dance.jpg?v=2" muted loop playsinline preload="none" width="960" height="540" aria-label="Two dancing mannequins side by side, a tiered skirt and an evening gown following the dance"></video>
-    </div>
-    <p class="note">The dance was baked with the add-on and rendered in Cycles. Deep, fast moves are the hard case for layered outfits; see the limits at the end of this page.</p>
+    <div class="wall" id="wall" role="img" aria-label="The 74 outfits: Bride, Cossack, Chef, Greek, Egyptian, Martial Arts, Ball Gown, Sailor, Baseball, Sherwani, Regency, Fifties, Football, Cheerleader, Qipao, Racing, Track Suit, Varsity, Camping, Pirate, Bowling, Casual, Summer, Sport, Trench, Skater, Cyber, Firefighter, Seventies, Boho, Monk, Kaftan, Scrubs, Hanfu, Overalls, Western, Hero, Winter, Street, Nomad, Knight, Mage, School Uniform, Royal, Basketball, Lehenga, Lounge, Victorian, Streetwear, Puffer, Flight Suit, Hanbok, Gambeson, Cargo, Dapper, Tavern, Parka, Ranger, Office, Wasteland, Gown, Maid, Tactical, Gothic, Pajamas, Samurai, Officer, Techwear, Site Worker, Cyberpunk, Cloak, Biker, Police, Suit"><i data-n="Bride" style="background-position:0.0000% 0.0000%"></i><i data-n="Cossack" style="background-position:11.1111% 0.0000%"></i><i data-n="Chef" style="background-position:22.2222% 0.0000%"></i><i data-n="Greek" style="background-position:33.3333% 0.0000%"></i><i data-n="Egyptian" style="background-position:44.4444% 0.0000%"></i><i data-n="Martial Arts" style="background-position:55.5556% 0.0000%"></i><i data-n="Ball Gown" style="background-position:66.6667% 0.0000%"></i><i data-n="Sailor" style="background-position:77.7778% 0.0000%"></i><i data-n="Baseball" style="background-position:88.8889% 0.0000%"></i><i data-n="Sherwani" style="background-position:100.0000% 0.0000%"></i><i data-n="Regency" style="background-position:0.0000% 14.2857%"></i><i data-n="Fifties" style="background-position:11.1111% 14.2857%"></i><i data-n="Football" style="background-position:22.2222% 14.2857%"></i><i data-n="Cheerleader" style="background-position:33.3333% 14.2857%"></i><i data-n="Qipao" style="background-position:44.4444% 14.2857%"></i><i data-n="Racing" style="background-position:55.5556% 14.2857%"></i><i data-n="Track Suit" style="background-position:66.6667% 14.2857%"></i><i data-n="Varsity" style="background-position:77.7778% 14.2857%"></i><i data-n="Camping" style="background-position:88.8889% 14.2857%"></i><i data-n="Pirate" style="background-position:100.0000% 14.2857%"></i><i data-n="Bowling" style="background-position:0.0000% 28.5714%"></i><i data-n="Casual" style="background-position:11.1111% 28.5714%"></i><i data-n="Summer" style="background-position:22.2222% 28.5714%"></i><i data-n="Sport" style="background-position:33.3333% 28.5714%"></i><i data-n="Trench" style="background-position:44.4444% 28.5714%"></i><i data-n="Skater" style="background-position:55.5556% 28.5714%"></i><i data-n="Cyber" style="background-position:66.6667% 28.5714%"></i><i data-n="Firefighter" style="background-position:77.7778% 28.5714%"></i><i data-n="Seventies" style="background-position:88.8889% 28.5714%"></i><i data-n="Boho" style="background-position:100.0000% 28.5714%"></i><i data-n="Monk" style="background-position:0.0000% 42.8571%"></i><i data-n="Kaftan" style="background-position:11.1111% 42.8571%"></i><i data-n="Scrubs" style="background-position:22.2222% 42.8571%"></i><i data-n="Hanfu" style="background-position:33.3333% 42.8571%"></i><i data-n="Overalls" style="background-position:44.4444% 42.8571%"></i><i data-n="Western" style="background-position:55.5556% 42.8571%"></i><i data-n="Hero" style="background-position:66.6667% 42.8571%"></i><i data-n="Winter" style="background-position:77.7778% 42.8571%"></i><i data-n="Street" style="background-position:88.8889% 42.8571%"></i><i data-n="Nomad" style="background-position:100.0000% 42.8571%"></i><i data-n="Knight" style="background-position:0.0000% 57.1429%"></i><i data-n="Mage" style="background-position:11.1111% 57.1429%"></i><i data-n="School Uniform" style="background-position:22.2222% 57.1429%"></i><i data-n="Royal" style="background-position:33.3333% 57.1429%"></i><i data-n="Basketball" style="background-position:44.4444% 57.1429%"></i><i data-n="Lehenga" style="background-position:55.5556% 57.1429%"></i><i data-n="Lounge" style="background-position:66.6667% 57.1429%"></i><i data-n="Victorian" style="background-position:77.7778% 57.1429%"></i><i data-n="Streetwear" style="background-position:88.8889% 57.1429%"></i><i data-n="Puffer" style="background-position:100.0000% 57.1429%"></i><i data-n="Flight Suit" style="background-position:0.0000% 71.4286%"></i><i data-n="Hanbok" style="background-position:11.1111% 71.4286%"></i><i data-n="Gambeson" style="background-position:22.2222% 71.4286%"></i><i data-n="Cargo" style="background-position:33.3333% 71.4286%"></i><i data-n="Dapper" style="background-position:44.4444% 71.4286%"></i><i data-n="Tavern" style="background-position:55.5556% 71.4286%"></i><i data-n="Parka" style="background-position:66.6667% 71.4286%"></i><i data-n="Ranger" style="background-position:77.7778% 71.4286%"></i><i data-n="Office" style="background-position:88.8889% 71.4286%"></i><i data-n="Wasteland" style="background-position:100.0000% 71.4286%"></i><i data-n="Gown" style="background-position:0.0000% 85.7143%"></i><i data-n="Maid" style="background-position:11.1111% 85.7143%"></i><i data-n="Tactical" style="background-position:22.2222% 85.7143%"></i><i data-n="Gothic" style="background-position:33.3333% 85.7143%"></i><i data-n="Pajamas" style="background-position:44.4444% 85.7143%"></i><i data-n="Samurai" style="background-position:55.5556% 85.7143%"></i><i data-n="Officer" style="background-position:66.6667% 85.7143%"></i><i data-n="Techwear" style="background-position:77.7778% 85.7143%"></i><i data-n="Site Worker" style="background-position:88.8889% 85.7143%"></i><i data-n="Cyberpunk" style="background-position:100.0000% 85.7143%"></i><i data-n="Cloak" style="background-position:0.0000% 100.0000%"></i><i data-n="Biker" style="background-position:11.1111% 100.0000%"></i><i data-n="Police" style="background-position:22.2222% 100.0000%"></i><i data-n="Suit" style="background-position:33.3333% 100.0000%"></i><p><b>74 outfits</b>Point at one for its name. These are the pictures of the add-on’s own gallery.</p></div>
+    <div class="rule"><h3>And 54 single garments</h3><ul class="names small"><li>Sleeveless Top</li><li>T-Shirt</li><li>Long Sleeve</li><li>Sweatshirt</li><li>Hoodie</li><li>Joggers</li><li>Cyber Jacket</li><li>Collar Jacket</li><li>Puffer Vest</li><li>Open Jacket</li><li>Dress</li><li>Gathered Skirt</li><li>Pants</li><li>Shorts</li><li>Sling Bag</li><li>Rucksack</li><li>Racing Boots</li><li>Gloves</li><li>Cape</li><li>Top and Vest</li><li>Trench Coat</li><li>Kimono Top</li><li>Hakama</li><li>Evening Gown</li><li>Gambeson</li><li>Overalls</li><li>Field Parka</li><li>Hooded Cloak</li><li>Bowling Shirt</li><li>Gored Skirt</li><li>Tiered Skirt</li><li>Plate Carrier</li><li>Tech Parka</li><li>Bodysuit</li><li>Odd Socks</li><li>Biker Jacket</li><li>Blazer</li><li>Dress Shirt</li><li>Knit Vest</li><li>Pleated Skirt</li><li>Flight Suit</li><li>Hanfu Robe</li><li>Qipao</li><li>Puff Blouse</li><li>Maid Dress</li><li>Corset</li><li>Poncho</li><li>Tunic</li><li>Collar Coat</li><li>Waistcoat</li><li>Flare Dress</li><li>Cargo Pants</li><li>Knee Socks</li><li>Tabard</li></ul></div>
+    <p class="note small">Pictures and dances are Cycles renders of garments simulated with the add-on. Photographed CC0 fabrics were added for them and are not included; a dressed outfit has the add-on’s simpler fabric surfaces until you give it your own materials.</p>
   </div>
 </section>
 
-<section class="band paper" style="padding-top:0" id="speed">
-  <div class="wrap">
-    <h2>How long a frame takes, measured.</h2>
-    <p class="say">This is not a real-time solver. One simulated frame of a T-shirt and jeans on a turning mannequin, at four particle distances:</p>
-    <table class="perf">
-      <thead><tr><th>Particle distance</th><th>Particles</th><th>One frame</th><th>Graphics memory</th></tr></thead>
-      <tbody>
-        <tr><td>2 cm<small>Preview</small></td><td>5,067</td><td data-perf="c20">0.09 s</td><td>0.2 GB</td></tr>
-        <tr><td>1 cm<small>Final</small></td><td>19,926</td><td data-perf="c10">0.20 s</td><td>0.3 GB</td></tr>
-        <tr><td>7.5 mm</td><td>35,121</td><td data-perf="c75">0.36 s</td><td>0.6 GB</td></tr>
-        <tr><td>5 mm</td><td>78,577</td><td data-perf="c5">0.88 s</td><td>1.7 GB</td></tr>
-      </tbody>
+<section class="f blue" id="window">
+  <div class="m view"><video id="ui" width="832" height="433" muted playsinline preload="none" poster="media/ui_dress.jpg?v=6" aria-label="A recording of the add-on in Blender"></video></div>
+  <div class="w" style="padding-top:22px">
+    <p class="about" id="uiabout" aria-live="polite">Select your character, pick a picture in the gallery and press Dress Character. The body is measured, the pattern is cut for it, placed around it and sewn.</p>
+    <div class="list" id="uilist"><button type="button" data-k="dress" data-t="Select your character, pick a picture in the gallery and press Dress Character. The body is measured, the pattern is cut for it, placed around it and sewn.">Dress a character</button><button type="button" data-k="draw" data-t="A rectangle, a typed hem length, a few added points and some bent edges: the front of a dress. The piece stands in front of the character while you draw.">Draw a pattern</button><button type="button" data-k="sew" data-t="Click an edge, then the edge it joins. Press Simulate: the seams close first, then gravity comes in.">Sew and simulate</button><button type="button" data-k="fit" data-t="Drag a point or type another length while the dress is on the body. The panel is remeshed and the dress follows.">Change the fit</button><button type="button" data-k="fabric" data-t="Chiffon, denim, jersey: weight, stretch and bending change with the surface, and the dress falls again.">Change the fabric</button><button type="button" data-k="pull" data-t="Grab any place of the garment while it simulates. The wheel pulls it nearer or pushes it away, and Space pins it.">Pull the cloth</button><button type="button" data-k="shape" data-t="Click an armhole for a dart, a neckline for a box pleat. The cut edges are sewn together for you.">Darts and pleats</button><button type="button" data-k="zip" data-t="A zipper is a seam with a slider: closed, half open, open. Read the limits below before you open a jacket all the way.">Zip it half way</button><button type="button" data-k="maps" data-t="Strain shows how far the cloth is stretched, Fit how tightly it sits. A size range grades the same pattern from XS to XXL.">Check fit and sizes</button><button type="button" data-k="colour" data-t="Named sets of fabric, trim and thread colours are saved with the garment, and Render All renders the camera once for each.">Keep colorways</button><button type="button" data-k="final" data-t="An ordinary Blender mesh: quads along the grain, the fabric’s thickness, welded seams, stitch threads and a packed UV map.">Make the final mesh</button><button type="button" data-k="bake" data-t="One simulated frame for every frame of your scene. The baked copy plays back without the add-on.">Bake an animation</button></div>
+    <p class="note small" style="margin-top:18px">The whole Blender window, recorded with version 1.7.2 and sped up, with the waits cut out.</p>
+    <div class="parts rule"><div><h3>Pattern</h3><p class="small">Polygon, rectangle, ellipse and Bezier panels, bent edges, internal lines and shapes. Darts; knife, box and inverted box pleats. Linked mirrors, seam allowance, grain line, size ranges. A 3D pen, and flattening a mesh into panels.</p></div><div><h3>Sewing</h3><p class="small">Seams between edges, parts of edges and runs of edges. Tacks and pins, fold angle and fold strength. Stay tape, binding, piping, and topstitch rows with their own thread.</p></div><div><h3>Fabric</h3><p class="small">Twelve presets: cotton, jersey, silk, wool, denim, leather, chiffon, fleece, satin, canvas, rib and nylon. Nine surfaces. Interfacing, quilting, puff, printed graphics.</p></div><div><h3>Simulation</h3><p class="small">A GPU cloth solver built on NVIDIA Warp and Newton, in its own process beside Blender. Self collision, garment layers, pressure, rigid panels, buckles and snaps, zippers, buttons, hoods.</p></div><div><h3>Dressing</h3><p class="small">Characters you bring: imported, sculpted, rigged or not, in a T pose, an A pose or between. A mannequin with measurements and fingers. Refit to new measurements.</p></div><div><h3>Output</h3><p class="small">The final mesh with thickness and packed UVs. Baked animation. Patterns out as DXF, SVG at 1:1 in millimetres, and JSON. DXF patterns in.</p></div></div>
+  </div>
+</section>
+
+<section class="f green course" id="course">
+  <div class="w">
+    <h2>Forty-five minutes of lessons, on this page.</h2>
+    <div class="film" id="lesson">
+      <img src="media/course/main.jpg?v=6" width="832" height="468" alt="The tutorial in the Blender window">
+      <button class="play" type="button"><span><svg viewBox="0 0 34 38" aria-hidden="true"><path d="M2 1l30 18L2 37z"/></svg><b>Start the course</b><span>20:44</span></span></button>
+    </div>
+    <p class="now small"><span id="lessonname">A first dress: the result</span><span>Narrated, with English and Turkish subtitles</span></p>
+    <div class="less" id="lessons"><div data-c="main"><h3>A first dress <span>20:44</span></h3><button type="button" data-s="0">The result <span>0:00</span></button><button type="button" data-s="16">Install and first run <span>0:16</span></button><button type="button" data-s="155">Your own character <span>2:35</span></button><button type="button" data-s="247">A ready outfit <span>4:07</span></button><button type="button" data-s="367">A dress: the front piece <span>6:07</span></button><button type="button" data-s="524">Back, placement, seams <span>8:44</span></button><button type="button" data-s="711">Simulate, fit, fabric <span>11:51</span></button><button type="button" data-s="810">Fabric and quality <span>13:30</span></button><button type="button" data-s="972">The final mesh <span>16:12</span></button><button type="button" data-s="1115">Bake, cache, export <span>18:35</span></button></div><div data-c="advanced"><h3>Going further <span>19:45</span></h3><button type="button" data-s="0">Sewing part of an edge <span>0:00</span></button><button type="button" data-s="159">Gathers and elastic <span>2:39</span></button><button type="button" data-s="292">Darts, pleats, fold lines <span>4:52</span></button><button type="button" data-s="428">Pockets, layers, buttons <span>7:08</span></button><button type="button" data-s="565">A zipper and its limits <span>9:25</span></button><button type="button" data-s="649">Topstitch, piping, binding <span>10:49</span></button><button type="button" data-s="799">Colorways and prints <span>13:19</span></button><button type="button" data-s="949">Strain and fit maps, sizes <span>15:49</span></button><button type="button" data-s="1060">Export, pattern files <span>17:40</span></button></div><div data-c="troubleshooting"><h3>Troubleshooting <span>5:25</span></h3><button type="button" data-s="0">The wrong object <span>0:00</span></button><button type="button" data-s="38">Placement, seams, mesh <span>0:38</span></button><button type="button" data-s="234">Simulation, mesh, cache <span>3:54</span></button></div></div>
+    <p class="note small">Recorded in Blender 5.3 with version 1.7.2. The narrator is a synthetic voice. While cloth simulates, the lessons show one simulated frame for each frame of video, which is not the speed on your screen.</p>
+  </div>
+</section>
+
+<section class="f grey" id="speed">
+  <div class="w">
+    <h2>It is not real time. This is how long a frame takes.</h2>
+    <table class="bars">
+      <thead><tr><th>Particle distance</th><th>Particles</th><th>One simulated frame, T-shirt and jeans</th><th>GPU memory</th></tr></thead>
+      <tbody><tr><th scope="row">2 cm</th><td>5,067</td><td><i style="--n:35"></i><b>0.09 s</b></td><td>0.2 GB</td></tr><tr><th scope="row">1 cm</th><td>19,926</td><td><i style="--n:77"></i><b>0.20 s</b></td><td>0.3 GB</td></tr><tr><th scope="row">7.5 mm</th><td>35,121</td><td><i style="--n:139"></i><b>0.36 s</b></td><td>0.6 GB</td></tr><tr><th scope="row">5 mm</th><td>78,577</td><td><i style="--n:340"></i><b>0.88 s</b></td><td>1.7 GB</td></tr></tbody>
     </table>
-    <p class="note">GeForce RTX 5080, Blender 5.3, the card otherwise idle. Solver time per frame with 10 substeps and 12 iterations at 30 frames a second: the median frame of 230, over three to six runs. A three-layer outfit (hoodie, quilted vest, joggers; 11,499 particles at 2 cm) took <span data-perf="p20">0.25 s</span> a frame.</p>
+    <p class="small">GeForce RTX 5080, Blender 5.3, the card otherwise idle. Solver time with 10 substeps and 12 iterations at 30 frames a second: the median frame of 230, over three to six runs. A three-layer outfit of hoodie, quilted vest and joggers, 11,499 particles at 2 cm, took 0.25 s a frame.</p>
+    <dl class="need">
+      <div><dt>Blender</dt><dd>4.5 LTS, 5.2 LTS or 5.3. Installing and the window tests were run on all three, the simulation tests on 5.3.</dd></div>
+      <div><dt>System</dt><dd>Windows, 64-bit. Not available for macOS or Linux.</dd></div>
+      <div><dt>Graphics card</dt><dd>An NVIDIA GPU with a driver that supports CUDA 13. Developed and tested on a GeForce RTX 5080; other NVIDIA cards are expected to work and were not tested. Without one the solver runs on the CPU, which works and is slow.</dd></div>
+      <div><dt>Install</dt><dd>One <span data-release="size">153 MB</span> zip, about 520 MB installed. The engine is inside, nothing else is downloaded. The first simulation compiles it for your card, which takes about a minute, once.</dd></div>
+      <div><dt>Licence</dt><dd>GPL-3.0-or-later. Bundles NVIDIA Warp 1.20.0 and Newton 1.8.0 (Apache-2.0).</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="band paper" style="padding-top:0">
-  <div class="wrap">
-    <h2>The piece list.</h2>
-    <div class="pieces">
-      <div class="piece"><div class="letter">A</div><h3>Pattern</h3><p>Polygon, rectangle, ellipse and Bezier panels. Bend Edge, internal lines, closed internal shapes. Darts; knife, box and inverted box pleats. Linked mirrors. Seam allowance and grain line. Size ranges. 3D Pen and Flatten Mesh.</p></div>
-      <div class="piece"><div class="letter">B</div><h3>Sewing</h3><p>Seams between edges and parts of edges, one run of edges to another, tacks and pins. Fold angle and fold strength. Stay tape, binding, piping, topstitch rows with their own thread.</p></div>
-      <div class="piece"><div class="letter">C</div><h3>Fabric</h3><p>Twelve presets: cotton, jersey, silk, wool, denim, leather, chiffon, fleece, satin, canvas, rib and nylon. Nine surfaces from plain weave to leather. Fused interfacing, quilting, puff, prints.</p></div>
-      <div class="piece"><div class="letter">D</div><h3>Simulation</h3><p>A GPU cloth solver built on NVIDIA Warp and Newton, running in its own process beside Blender. Self collision, garment layers, pressure, rigid panels, hard trims, zippers, buttons and hoods. Grab Cloth, Strain and Fit maps.</p></div>
-      <div class="piece"><div class="letter">E</div><h3>Dressing</h3><p>Dress Character with 74 outfits and 54 garments in a picture gallery. Character measuring, a mannequin with measurements and fingers, arrangement points round the body, refit to new measurements.</p></div>
-      <div class="piece"><div class="letter">F</div><h3>Output</h3><p>Final mesh in quads with thickness and packed UVs. Bake Animation. Colorways. Pattern export to DXF, SVG and JSON; DXF import.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band paper" style="padding-top:0">
-  <div class="wrap">
-    <h2>What it needs.</h2>
-    <table class="needs">
-      <tr><th>Blender</th><td>4.5 LTS, 5.2 LTS or 5.3. Installing and the window tests were run on all three; the simulation tests on 5.3.</td></tr>
-      <tr><th>System</th><td>Windows, 64-bit. Not available for macOS or Linux.</td></tr>
-      <tr><th>Graphics card</th><td>An NVIDIA GPU with a driver that supports CUDA 13. Developed and tested on a GeForce RTX 5080; other NVIDIA cards are expected to work and were not tested. Without one the solver runs on the CPU, which works and is slow. AMD and Intel GPUs are not used.</td></tr>
-      <tr><th>Install</th><td>One <span data-release="size">153 MB</span> zip from Preferences › Get Extensions › Install from Disk; about 520 MB installed. The engine is inside the zip, nothing else is downloaded. The first simulation after installing compiles the engine for about a minute.</td></tr>
-      <tr><th>Licence</th><td>GPL-3.0-or-later. Bundles NVIDIA Warp 1.20.0 and Newton 1.8.0 (Apache-2.0).</td></tr>
-    </table>
-  </div>
-</section>
-
-<section class="band paper" style="padding-top:0">
-  <div class="wrap">
-    <h2>Recent versions.</h2>
-    <div class="rows">
-      <div><div class="num">1.7.2</div><div><p>A pass over the solver, judged on every frame of a run and not on the last one. Cloth keeps up with a turning body and has its full weight at every particle distance; on the mannequin no body part comes through the middle of a cloth triangle in any measured frame. A fine mesh is sewn at Preview and then takes over. The panel names the part of a character a garment cannot close round. What was measured, misses included, is in the documentation.</p></div></div>
-      <div><div class="num">1.7.0</div><div><p>40 more outfits and 7 more garments: 128 pictures in the gallery.</p></div></div>
-      <div><div class="num">1.6.0</div><div><p>10 more outfits and 12 more garments, among them dresses, a blazer, a corset and a poncho.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="band paper" style="padding-top:0" id="limits">
-  <div class="wrap">
+<section class="f orange limits" id="limits">
+  <div class="w">
     <h2>Read this before you buy.</h2>
-    <p class="say">Cloth simulation has hard cases. These are the ones this version does not handle well.</p>
-    <ul class="sewn">
-      <li>The outfits are made and shown at the Preview particle distance (2 cm). At Final (1 cm) a T-shirt and jeans stay clean in our measurements; a layered outfit keeps folds that cross inside a panel, and the rucksack crumples. Below 1 cm a garment holds while the character stands, not in a fast move.</li>
-      <li>Seams of layered outfits close to within about 2 mm, not the 1 mm we aim for. A quilted vest over a hoodie leaves crossings between the two garments.</li>
-      <li>Three-layer outfits with hoods and linings land a little differently from run to run. When one closes badly, reset and simulate again.</li>
-      <li>In deep, fast dance moves a hoodie rides up over the joggers, and a fold of an inner garment can come through the outer one.</li>
-      <li>Trousers do not go on a character whose legs are closer together than two layers of cloth need, and long trouser hems can cross the ankle or the heel. The panel says so when it happens.</li>
-      <li>Gear a garment was not cut for, such as a quiver or a shoulder shield, comes through it.</li>
-      <li>Bodies with tails, antlers or digitigrade legs are measured as well as they can be; the garments go on and do not fit well.</li>
-      <li>Hanging cloth does not come fully to rest: free hems keep moving a little.</li>
-      <li>Pleats do not stay pressed: the Pleated Skirt is cut from flared panels whose seams read as pleat edges.</li>
-      <li>Stripes, borders, checks and reflective bands on the outfits are plain colour prints on the panels, not sewn pieces. Sashes and cords are sewn flat on the garment, not tied.</li>
-      <li>Zippers, buttons and the hood are states you set. Nothing moves a zip pull while the cloth simulates.</li>
-      <li>A jacket zipper opened all the way while the cloth simulates let the jacket slide off the shoulders of one test character. Opened half way it holds.</li>
-      <li>The fabric presets are not calibrated against measurements of real fabrics.</li>
-    </ul>
+    <p style="margin-top:18px;max-width:520px">Cloth simulation has hard cases. These are the ones this version does not handle well.</p>
+    <ul><li>The outfits are made and shown at the Preview particle distance, 2 cm. At Final, 1 cm, a T-shirt and jeans stay clean in our measurements; a layered outfit keeps folds that cross inside a panel, and the rucksack crumples. Below 1 cm a garment holds while the character stands, not in a fast move.</li><li>Seams of layered outfits close to within about 2 mm, not the 1 mm we aim for. A quilted vest over a hoodie leaves crossings between the two garments.</li><li>Three-layer outfits with hoods and linings land a little differently from run to run. When one closes badly, reset and simulate again.</li><li>In deep, fast dance moves a hoodie rides up over the joggers, and a fold of an inner garment can come through the outer one.</li><li>Trousers do not go on a character whose legs are closer together than two layers of cloth need, and long trouser hems can cross the ankle or the heel. The panel says so when it happens.</li><li>Gear a garment was not cut for, such as a quiver or a shoulder shield, comes through it.</li><li>Bodies with tails, antlers or digitigrade legs are measured as well as they can be; the garments go on and do not fit well.</li><li>A jacket zipper opened all the way while the cloth simulates let the jacket slide off the shoulders of one test character. Opened half way it holds.</li><li>Zippers, buttons and the hood are states you set. Nothing moves a zip pull while the cloth simulates.</li><li>Hanging cloth does not come fully to rest: free hems keep moving a little.</li><li>Pleats do not stay pressed. The Pleated Skirt is cut from flared panels whose seams read as pleat edges.</li><li>Stripes, borders, checks and reflective bands on the outfits are plain colour prints on the panels, not sewn pieces. Sashes and cords are sewn flat on the garment, not tied.</li><li>The fabric presets are not calibrated against measurements of real fabrics.</li></ul>
   </div>
 </section>
 
-<section class="band paper" style="padding-top:0" id="questions">
-  <div class="wrap">
-    <h2>Questions.</h2>
-    <div class="rows">
-      <div><h3>Do I need an NVIDIA card?</h3><div><p>For working speed, yes. Without an NVIDIA GPU and a current driver the solver runs on the CPU: it works and it is slow. AMD and Intel GPUs are not used.</p></div></div>
-      <div><h3>Does it work on macOS or Linux?</h3><div><p>No. Windows only.</p></div></div>
-      <div><h3>Will it dress my own character?</h3><div><p>Any mesh character: imported, sculpted, rigged or not. It is measured and the pattern is cut for it. Characters with unusual bodies, or whose legs touch, are the hard cases listed above.</p></div></div>
-      <div><h3>Is it real time?</h3><div><p>No. The table above gives the measured time of a frame. You work while it simulates: pull the cloth, change the pattern, open a zipper.</p></div></div>
-      <div><h3>Can I use the garments outside Blender?</h3><div><p>Create Final Mesh gives an ordinary mesh with UVs, and Bake Animation an animated copy that needs no add-on; both export with Blender's own exporters. Export to game engines was not tested.</p></div></div>
-      <div><h3>Can I cut the patterns from real fabric?</h3><div><p>Patterns export at 1:1 as DXF or SVG with seam allowance, notches and grain lines. They were drafted for simulation and have not been sewn in real cloth.</p></div></div>
-      <div><h3>Can I sell what I make?</h3><div><p>Yes. The garments, renders and patterns you make are yours. The GPL covers the add-on's code.</p></div></div>
-      <div><h3>How do I install it?</h3><div><p>Edit › Preferences › Get Extensions › Install from Disk, and pick the zip. Nothing else is downloaded.</p></div></div>
+<section class="f grey" id="questions">
+  <div class="w">
+    <h2>Questions</h2>
+    <div class="qa"><div><h3>Do I need an NVIDIA card?</h3><p>For working speed, yes. Without an NVIDIA GPU and a current driver the solver runs on the CPU: it works and it is slow. AMD and Intel GPUs are not used.</p></div><div><h3>Does it run on macOS or Linux?</h3><p>No. Windows only.</p></div><div><h3>Will it dress my own character?</h3><p>Any mesh character: imported, sculpted, rigged or not. It is measured and the pattern is cut for it. Characters with unusual bodies, or whose legs touch, are the hard cases listed above.</p></div><div><h3>Can I change a ready outfit?</h3><p>Yes. Each one is an ordinary pattern: open the pattern window and move its points, seams and fabrics.</p></div><div><h3>Can I use the garments outside Blender?</h3><p>The final mesh has UVs and the baked copy is animated; both leave through Blender’s own exporters. Export to game engines was not tested.</p></div><div><h3>Can I cut the patterns from real fabric?</h3><p>They export at 1:1 as DXF or SVG with seam allowance, notches and grain lines. They were drafted for simulation and have not been sewn in real cloth.</p></div><div><h3>Can I sell what I make?</h3><p>Yes. The garments, renders and patterns you make are yours. The GPL covers the add-on’s code.</p></div><div><h3>How do I install it?</h3><p>Edit › Preferences › Get Extensions › Install from Disk, and pick the zip. Nothing else is downloaded.</p></div></div>
+    <dl class="need" style="margin-top:20px">
+      <div><dt>1.7.2</dt><dd>A pass over the solver, judged on every frame of a run and not on the last one. Cloth keeps up with a turning body and has its full weight at every particle distance. A fine mesh is sewn at Preview and then takes over. The panel names the part of a character a garment cannot close round.</dd></div>
+      <div><dt>1.7.0</dt><dd>40 more outfits and 7 more garments.</dd></div>
+      <div><dt>1.6.0</dt><dd>10 more outfits and 12 more garments, among them dresses, a blazer, a corset and a poncho.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer class="f red end">
+  <div class="m">
+    <video data-src="media/red.mp4?v=6" poster="media/red.jpg?v=6" width="832" height="468" muted loop playsinline preload="none" aria-label="The crimson dress turns on crimson paper"></video>
+    <div class="over">
+      <h2>Start with a dress.</h2>
+      <p style="margin-top:16px">Two pieces, sewn at the shoulders and the sides. The course draws one from an empty window.</p>
+      <p class="go"><a href="#course">The course</a><a href="docs.html">Documentation</a></p>
     </div>
   </div>
-</section>
-
-<section class="band studio cta">
-  <div class="wrap">
-    <h2>Cut it flat. Watch it hang.</h2>
-    <p class="say">One zip for Blender 4.5 LTS, 5.2 LTS and 5.3 on Windows.</p>
-    <div class="acts">
-      <a href="docs.html">Read the documentation</a>
-      <a class="second" href="#limits">What it does not do</a>
-    </div>
+  <div class="w small">
+    <p>© BlenderProcedural. Cloth Designer <span data-release="version">1.7.2</span> is an add-on for Blender. Made with AI. The dancers on this page are Cycles renders of garments simulated and baked with the add-on on motion-capture dances. For the renders the simulated meshes were smoothed and given photographed CC0 fabrics, extra stitch detail and a modelled buckle plate, which are not part of the add-on. Typeface: Inter, under the SIL Open Font License.</p>
   </div>
-</section>
-
-<footer>
-  <div class="wrap"><p>© BlenderProcedural. Cloth Designer <span data-release="version">1.7.2</span> is an add-on for Blender. Made with AI. The dark studio pictures and loops on this page are Cycles renders of garments simulated with the add-on; the fabric scans in them are CC0 textures from Poly Haven and are not included.</p></div>
 </footer>
 
-<script>
-(function () {
-  var r = window.CLOTH_RELEASE || {};
-  [].forEach.call(document.querySelectorAll('[data-release]'), function (el) {
-    var v = r[el.getAttribute('data-release')];
-    if (v) el.textContent = v;
-  });
-  // a film: from YouTube when its section has an id there, else the file beside the page; loaded only on a click
-  [].forEach.call(document.querySelectorAll('[data-film]'), function (film) {
-    var id = film.getAttribute('data-yt');
-    var file = film.getAttribute('data-file');
-    if (!id && !file) return;
-    film.hidden = false;
-    film.querySelector('button').addEventListener('click', function () {
-      var f;
-      if (id) {
-        f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
-        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        f.allowFullscreen = true;
-      } else {
-        f = document.createElement('video');
-        f.src = file;
-        f.controls = true;
-        f.autoplay = true;
-        f.playsInline = true;
-        f.preload = 'auto';
-      }
-      f.title = film.getAttribute('data-title') || 'Cloth Designer';
-      var box = film.querySelector('.film');
-      box.innerHTML = '';
-      box.appendChild(f);
-    });
-  });
-})();
-</script>
-<script src="assets/embed.js?v=4"></script>
-<script src="assets/loops.js?v=4"></script>
+<script src="assets/pieces.js?v=6"></script>
+<script src="assets/page.js?v=6"></script>
+<script src="assets/embed.js?v=6"></script>
+<script src="assets/loops.js?v=6"></script>
 </body>
 </html>

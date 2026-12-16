@@ -1,0 +1,1331 @@
+WEBVTT
+
+1
+00:00:00.267 --> 00:00:03.621
+A flat pattern, sewn and simulated on the character,
+
+2
+00:00:03.661 --> 00:00:09.127
+then baked onto her animation: all inside Blender,
+with Cloth Designer.
+
+3
+00:00:09.167 --> 00:00:12.047
+This tutorial shows every step.
+
+4
+00:00:19.200 --> 00:00:23.268
+Cloth Designer is an add-on for Blender four point
+five LTS,
+
+5
+00:00:23.308 --> 00:00:28.820
+five point two LTS and five point three, on
+sixty-four bit Windows.
+
+6
+00:00:28.860 --> 00:00:32.590
+The cloth is simulated on an NVIDIA graphics card.
+
+7
+00:00:32.630 --> 00:00:37.630
+Without one it runs on the processor: that works,
+and it is slow.
+
+8
+00:00:37.670 --> 00:00:40.800
+macOS and Linux are not supported.
+
+9
+00:00:40.900 --> 00:00:46.170
+To install it, open Edit, Preferences, and choose
+Get Extensions.
+
+10
+00:00:46.210 --> 00:00:49.694
+In this recording Preferences opens inside the main
+window;
+
+11
+00:00:49.734 --> 00:00:53.040
+on your computer it may be a window of its own.
+
+12
+00:00:53.080 --> 00:00:55.000
+The steps are the same.
+
+13
+00:00:55.040 --> 00:00:58.530
+The note about internet access does not matter here.
+
+14
+00:00:59.033 --> 00:01:02.913
+Click the arrow at the top right and choose Install
+from Disk.
+
+15
+00:01:02.953 --> 00:01:09.103
+Select the zip file as you downloaded it, do not
+unpack it, and click Install from Disk.
+
+16
+00:01:09.143 --> 00:01:12.016
+The zip is about a hundred and fifty megabytes
+because it
+
+17
+00:01:12.056 --> 00:01:16.363
+carries the simulation libraries, so this takes a
+moment.
+
+18
+00:01:16.403 --> 00:01:18.693
+The wait is shortened here.
+
+19
+00:01:19.133 --> 00:01:23.423
+Under Add-ons, Cloth Designer is now listed and
+enabled.
+
+20
+00:01:23.463 --> 00:01:27.163
+Click Back to Previous to return to the main window.
+
+21
+00:01:28.700 --> 00:01:32.160
+The add-on lives in the sidebar of the 3D view.
+
+22
+00:01:32.200 --> 00:01:37.633
+Put the cursor over the 3D view, press N, and click
+the Cloth Designer tab.
+
+23
+00:01:37.733 --> 00:01:39.843
+Now a quick first run.
+
+24
+00:01:39.883 --> 00:01:43.363
+Delete the default cube with X, then Enter.
+
+25
+00:01:43.403 --> 00:01:45.699
+Click New Garment and confirm with OK:
+
+26
+00:01:45.739 --> 00:01:50.163
+the add-on adds its own mannequin and a T-shirt
+pattern around it.
+
+27
+00:01:50.203 --> 00:01:53.133
+Numpad period brings it into view.
+
+28
+00:01:53.233 --> 00:01:54.993
+Click Simulate.
+
+29
+00:01:55.033 --> 00:02:00.183
+The very first time, the engine has to build its
+programs for your graphics card.
+
+30
+00:02:00.223 --> 00:02:06.093
+This happens once and takes a while; after that,
+starting takes a few seconds.
+
+31
+00:02:06.133 --> 00:02:11.943
+The wait is cut here, and the label on screen shows
+how long it really took on this computer.
+
+32
+00:02:12.600 --> 00:02:16.100
+The seams close and the T-shirt settles on the
+mannequin.
+
+33
+00:02:16.140 --> 00:02:18.580
+The installation works.
+
+34
+00:02:19.533 --> 00:02:23.323
+The lessons use the project files that come with
+this tutorial.
+
+35
+00:02:23.363 --> 00:02:26.863
+Open the first one: File, Open.
+
+36
+00:02:26.903 --> 00:02:31.323
+Blender asks about the unsaved scene: choose Don't
+Save.
+
+37
+00:02:31.363 --> 00:02:35.223
+Then pick zero one character and click Open.
+
+38
+00:02:37.433 --> 00:02:42.743
+Any character can be dressed as long as it is a
+mesh, with an armature or without.
+
+39
+00:02:42.783 --> 00:02:47.163
+This one is a free base mesh from Blender Studio
+with a simple rig.
+
+40
+00:02:47.203 --> 00:02:49.223
+Click it to select it.
+
+41
+00:02:49.433 --> 00:02:52.403
+Cloth is simulated at real size.
+
+42
+00:02:52.443 --> 00:02:55.592
+In the Item tab, look at Scale and Dimensions:
+
+43
+00:02:55.632 --> 00:03:00.253
+the scale is one, and the body is one metre
+sixty-four tall.
+
+44
+00:03:00.293 --> 00:03:02.522
+If a character is far from human size,
+
+45
+00:03:02.562 --> 00:03:06.900
+Real-World Size scales it to one metre seventy when
+you dress it.
+
+46
+00:03:07.000 --> 00:03:09.880
+Press Numpad one for the front view.
+
+47
+00:03:09.920 --> 00:03:16.500
+The character should stand upright and hold its arms
+away from the body: an A pose or a T pose.
+
+48
+00:03:16.540 --> 00:03:20.070
+Arms pressed to the sides leave no room for sleeves.
+
+49
+00:03:20.110 --> 00:03:23.100
+Which way it faces is read from its feet.
+
+50
+00:03:23.200 --> 00:03:27.740
+This character is animated: drag in the timeline and
+it moves.
+
+51
+00:03:27.780 --> 00:03:31.040
+A rigged character is dressed in its rest pose.
+
+52
+00:03:31.080 --> 00:03:35.080
+The animation comes back later, when the cloth is
+baked.
+
+53
+00:03:35.600 --> 00:03:38.030
+Back on the Cloth Designer tab.
+
+54
+00:03:38.070 --> 00:03:42.770
+Everything visible that is attached to the same
+armature counts as the character:
+
+55
+00:03:42.810 --> 00:03:47.460
+eyes and hair are fine, but clothes it already wears
+are measured as body.
+
+56
+00:03:47.500 --> 00:03:49.980
+Hide them first, with H.
+
+57
+00:03:50.020 --> 00:03:55.167
+Replace, which is on, swaps the outfit when you
+dress the same character again.
+
+58
+00:03:55.267 --> 00:03:58.427
+The measuring expects a standing human shape.
+
+59
+00:03:58.467 --> 00:04:03.247
+Very stylised proportions, a long robe or a seated
+pose can be read wrongly;
+
+60
+00:04:03.287 --> 00:04:07.787
+the panel then shows a warning under the
+measurements.
+
+61
+00:04:09.467 --> 00:04:11.677
+Start with a ready outfit.
+
+62
+00:04:11.717 --> 00:04:17.507
+This is the project file zero one, character: a
+rigged body in an A pose.
+
+63
+00:04:17.547 --> 00:04:19.887
+Click the character to select it.
+
+64
+00:04:19.927 --> 00:04:23.533
+The mesh or its armature, either works.
+
+65
+00:04:23.633 --> 00:04:30.253
+In the sidebar, on the Cloth Designer tab, the Dress
+Character panel shows the outfit that is chosen.
+
+66
+00:04:30.293 --> 00:04:33.573
+Click the picture to open the gallery and pick one.
+
+67
+00:04:33.613 --> 00:04:38.003
+This lesson uses Casual: a T-shirt and trousers.
+
+68
+00:04:38.300 --> 00:04:40.590
+Now click Dress Character.
+
+69
+00:04:40.630 --> 00:04:44.389
+The add-on measures the body, drafts the pattern for
+those measurements,
+
+70
+00:04:44.429 --> 00:04:48.630
+places the panels around the character and starts
+the simulation.
+
+71
+00:04:48.670 --> 00:04:53.270
+The seams pull the panels together and the cloth
+settles on the body.
+
+72
+00:04:53.433 --> 00:04:58.273
+The panel shows what was measured: height, chest,
+waist and hip.
+
+73
+00:04:58.313 --> 00:05:00.123
+Check these numbers.
+
+74
+00:05:00.163 --> 00:05:04.233
+If they are far off, the character was not read
+correctly.
+
+75
+00:05:04.667 --> 00:05:07.447
+The Simulate button now reads Pause.
+
+76
+00:05:07.487 --> 00:05:10.347
+Click it and the cloth stops where it is.
+
+77
+00:05:10.387 --> 00:05:16.187
+Orbit with the middle mouse button, zoom with the
+wheel, and look at the garment from all sides.
+
+78
+00:05:16.227 --> 00:05:18.697
+Click Simulate to go on.
+
+79
+00:05:19.033 --> 00:05:25.363
+While it simulates, Grab Cloth is on: drag the cloth
+with the left mouse button to pull it.
+
+80
+00:05:25.403 --> 00:05:27.833
+Let go and it falls back.
+
+81
+00:05:27.933 --> 00:05:32.483
+To keep it there, press Space while you pull: that
+is a pin.
+
+82
+00:05:32.523 --> 00:05:35.733
+Hold Alt and click the pin to take it off.
+
+83
+00:05:35.833 --> 00:05:38.893
+A ready outfit is still a pattern you can edit.
+
+84
+00:05:38.933 --> 00:05:43.733
+Click Open Pattern Editor, open the Pattern tab and
+click Edit Pattern.
+
+85
+00:05:43.773 --> 00:05:47.280
+The two sleeves are linked: drag the hem of one
+sleeve eight
+
+86
+00:05:47.320 --> 00:05:51.967
+centimetres down and both get longer, on the table
+and on the character.
+
+87
+00:05:52.067 --> 00:05:56.477
+That is the first result: a dressed character in a
+few clicks.
+
+88
+00:05:56.517 --> 00:05:59.927
+The project file is zero two, casual.
+
+89
+00:05:59.967 --> 00:06:04.307
+Next, the same character gets a garment drawn from
+nothing.
+
+90
+00:06:09.467 --> 00:06:15.637
+Now we design a garment from nothing: a sleeveless
+dress made of two panels and four seams.
+
+91
+00:06:15.677 --> 00:06:17.967
+The measured character stays.
+
+92
+00:06:18.007 --> 00:06:20.300
+The ready outfit goes.
+
+93
+00:06:20.400 --> 00:06:25.100
+Click the outfit in the 3D view, press X, and
+confirm with Enter.
+
+94
+00:06:25.140 --> 00:06:30.100
+The character is still the avatar: the body that the
+cloth collides with.
+
+95
+00:06:30.200 --> 00:06:33.130
+New Garment opens a list of presets.
+
+96
+00:06:33.170 --> 00:06:37.750
+The first entry, at the very top of the list, is
+Empty Pattern.
+
+97
+00:06:37.790 --> 00:06:42.380
+The fabric can stay Cotton Poplin. We change it
+later.
+
+98
+00:06:43.100 --> 00:06:49.490
+Open Pattern Editor splits the window: the pattern
+table on the left, the 3D view on the right.
+
+99
+00:06:49.530 --> 00:06:54.710
+In the sidebar of the pattern window, the Pattern
+tab holds every drawing tool.
+
+100
+00:06:55.167 --> 00:06:58.097
+The table works like any Blender editor.
+
+101
+00:06:58.137 --> 00:07:00.127
+The mouse wheel zooms.
+
+102
+00:07:00.167 --> 00:07:03.097
+Dragging with the middle mouse button pans.
+
+103
+00:07:03.137 --> 00:07:06.800
+Sizes on the table are real sizes in metres.
+
+104
+00:07:06.900 --> 00:07:11.970
+Turn on Snap to Grid and type a grid of zero point
+zero two five metres.
+
+105
+00:07:12.010 --> 00:07:16.567
+Now every point lands on a multiple of two and a
+half centimetres.
+
+106
+00:07:16.667 --> 00:07:19.421
+Start with the Rectangle tool and drag a rectangle
+
+107
+00:07:19.461 --> 00:07:22.457
+fifty centimetres wide and eighty-five long.
+
+108
+00:07:22.497 --> 00:07:25.207
+The numbers on the edges are their lengths.
+
+109
+00:07:25.247 --> 00:07:29.767
+Eighty-five centimetres from the neck ends above the
+knee on this character.
+
+110
+00:07:29.867 --> 00:07:32.677
+With Select, click the bottom edge.
+
+111
+00:07:32.717 --> 00:07:37.997
+Under Active Edge, set Keep to Center and type a
+length of zero point seven.
+
+112
+00:07:38.037 --> 00:07:43.047
+The hem grows to seventy centimetres, the same
+amount on both sides.
+
+113
+00:07:43.087 --> 00:07:45.767
+The dress is now an A line.
+
+114
+00:07:45.867 --> 00:07:49.407
+Add Point puts a new point wherever you click an
+edge.
+
+115
+00:07:49.447 --> 00:07:53.507
+On each side, one for the underarm and one for the
+waist.
+
+116
+00:07:53.547 --> 00:07:56.367
+And two on the top edge for the neck.
+
+117
+00:07:56.467 --> 00:07:58.097
+Back to Select.
+
+118
+00:07:58.137 --> 00:08:00.827
+A dragged point snaps to the grid.
+
+119
+00:08:00.867 --> 00:08:05.427
+The underarm points move in to twenty-two and a half
+centimetres from the middle.
+
+120
+00:08:05.467 --> 00:08:11.407
+Front and back together are then ninety centimetres
+around the chest: six more than the body.
+
+121
+00:08:11.447 --> 00:08:14.977
+The waist points stay almost on the side line for
+now.
+
+122
+00:08:15.017 --> 00:08:17.947
+The neck is twenty centimetres wide.
+
+123
+00:08:17.987 --> 00:08:23.587
+The top corners move in and down and become the
+shoulder tips, so the shoulder slopes.
+
+124
+00:08:24.167 --> 00:08:28.407
+Bend Edge turns a straight edge into a curve: drag
+the edge.
+
+125
+00:08:28.447 --> 00:08:31.687
+The front neckline goes nine centimetres down.
+
+126
+00:08:31.727 --> 00:08:35.127
+Each armhole curves four centimetres in.
+
+127
+00:08:37.633 --> 00:08:39.643
+That is the front panel.
+
+128
+00:08:39.683 --> 00:08:43.893
+The project file of this point is zero three, front
+panel.
+
+129
+00:08:47.333 --> 00:08:52.013
+This part starts from the project file zero three,
+front panel.
+
+130
+00:08:52.053 --> 00:08:56.373
+After opening a file, click Edit Pattern to go on
+drawing.
+
+131
+00:08:56.413 --> 00:08:59.910
+A reopened file can show an empty table: Frame
+Pattern,
+
+132
+00:08:59.950 --> 00:09:04.773
+the magnifier next to it, brings the pattern back
+into view.
+
+133
+00:09:05.167 --> 00:09:08.017
+The back starts as a copy of the front.
+
+134
+00:09:08.057 --> 00:09:11.547
+Right-click the panel and choose Mirror, Linked.
+
+135
+00:09:11.587 --> 00:09:14.767
+The copy appears next to it on the table.
+
+136
+00:09:14.900 --> 00:09:17.910
+Linked means the copy follows every edit.
+
+137
+00:09:17.950 --> 00:09:22.900
+Bend the front hem three centimetres down, and the
+back hem bends with it.
+
+138
+00:09:23.000 --> 00:09:27.310
+But a back is not the same as a front: its neckline
+is higher.
+
+139
+00:09:27.350 --> 00:09:30.510
+Right-click the copy and choose Unlink Mirror.
+
+140
+00:09:30.550 --> 00:09:33.133
+Now it is a panel of its own.
+
+141
+00:09:33.233 --> 00:09:39.123
+With Bend Edge, drag the back neckline up until it
+is only two and a half centimetres deep.
+
+142
+00:09:39.163 --> 00:09:42.100
+The front does not change any more.
+
+143
+00:09:42.200 --> 00:09:47.720
+Select each panel with a click inside it and type a
+name: Front, and Back.
+
+144
+00:09:47.760 --> 00:09:51.320
+The names show on the table and in the lists.
+
+145
+00:09:51.500 --> 00:09:55.750
+On the right, both panels still stand in front of
+the character.
+
+146
+00:09:55.790 --> 00:09:59.334
+In the 3D view the wheel zooms, dragging with the
+middle
+
+147
+00:09:59.374 --> 00:10:03.433
+mouse button orbits, and Shift with the middle
+button pans.
+
+148
+00:10:03.533 --> 00:10:07.243
+Arrange places the selected panel around the avatar.
+
+149
+00:10:07.283 --> 00:10:09.703
+The front panel: Front.
+
+150
+00:10:09.743 --> 00:10:12.133
+The back panel: Back.
+
+151
+00:10:12.173 --> 00:10:17.023
+The back is turned round, so its outside faces away
+from the body.
+
+152
+00:10:17.667 --> 00:10:21.637
+With the mouse over the table, A selects all panels.
+
+153
+00:10:21.677 --> 00:10:25.097
+Move / Wrap changes their starting position.
+
+154
+00:10:25.137 --> 00:10:28.840
+Type minus zero point one two for Z: twelve
+centimetres down,
+
+155
+00:10:28.880 --> 00:10:32.937
+the shoulders of the dress at the shoulders of the
+body.
+
+156
+00:10:32.977 --> 00:10:36.121
+A wrap of one point eight bends the panels around
+her,
+
+157
+00:10:36.161 --> 00:10:39.167
+so the seams have a short way to go.
+
+158
+00:10:39.267 --> 00:10:41.007
+Now the seams.
+
+159
+00:10:41.047 --> 00:10:45.357
+With Sew, click an edge, and then the edge it is
+sewn to.
+
+160
+00:10:45.397 --> 00:10:47.877
+Front shoulder to back shoulder.
+
+161
+00:10:47.917 --> 00:10:54.047
+Then the side, in two parts: from the waist point
+up, and from the hem to the waist point.
+
+162
+00:10:54.087 --> 00:10:57.666
+On the table, the matching back edge is the one
+nearest the front,
+
+163
+00:10:57.706 --> 00:11:01.167
+because the back is turned round on the body.
+
+164
+00:11:01.633 --> 00:11:06.533
+The same on the other side: shoulder, then the two
+parts of the side.
+
+165
+00:11:06.573 --> 00:11:10.333
+Six seams, each drawn in its own colour.
+
+166
+00:11:10.433 --> 00:11:13.103
+Check the seams before you simulate.
+
+167
+00:11:13.143 --> 00:11:18.213
+Select a sewn edge: the sidebar shows both lengths
+and their difference.
+
+168
+00:11:18.253 --> 00:11:22.133
+In the 3D view the seam lines join matching points.
+
+169
+00:11:22.173 --> 00:11:24.363
+They should run side by side.
+
+170
+00:11:24.403 --> 00:11:28.467
+Lines that cross each other mean a seam runs the
+wrong way.
+
+171
+00:11:28.567 --> 00:11:30.327
+Click Simulate.
+
+172
+00:11:30.367 --> 00:11:35.367
+The engine prepares the garment, and then the seams
+pull the panels together.
+
+173
+00:11:36.567 --> 00:11:40.197
+The seams are closed and the dress hangs from the
+shoulders.
+
+174
+00:11:40.237 --> 00:11:42.507
+It is still loose at the waist.
+
+175
+00:11:42.547 --> 00:11:44.457
+That is the next part.
+
+176
+00:11:44.497 --> 00:11:48.977
+The project file of this point is zero four, dress
+sewn.
+
+177
+00:11:53.933 --> 00:11:58.683
+This part starts from the project file zero four,
+dress sewn.
+
+178
+00:11:58.723 --> 00:12:04.773
+Click Edit Pattern, then Simulate: after a file is
+opened the engine starts again.
+
+179
+00:12:04.813 --> 00:12:09.100
+From here on the pattern is changed while the cloth
+simulates.
+
+180
+00:12:09.200 --> 00:12:10.790
+First the fit.
+
+181
+00:12:10.830 --> 00:12:16.420
+Drag each waist point seven and a half centimetres
+in, on the front and on the back.
+
+182
+00:12:16.460 --> 00:12:21.100
+After every edit the garment is meshed again and
+goes on from the shape it had.
+
+183
+00:12:21.140 --> 00:12:26.470
+The dress is now seventy centimetres around the
+waist, five more than the body.
+
+184
+00:12:28.500 --> 00:12:34.310
+Now the length. Click one hem corner, hold Shift and
+click the other three.
+
+185
+00:12:34.350 --> 00:12:38.150
+Drag one of them ten centimetres down and all four
+move.
+
+186
+00:12:38.190 --> 00:12:40.767
+The hem now ends below the knee.
+
+187
+00:12:40.867 --> 00:12:46.817
+The fabric. With the cursor over the table, press A
+to select both panels.
+
+188
+00:12:46.857 --> 00:12:50.509
+In the Fabrics panel, choose Satin in the list and
+click Add:
+
+189
+00:12:50.549 --> 00:12:53.777
+the new fabric goes to the selected panels.
+
+190
+00:12:53.817 --> 00:12:59.387
+Each panel's Fabric field shows it, and that is
+where one panel can get a different fabric.
+
+191
+00:12:59.427 --> 00:13:05.997
+A fabric is a set of physical numbers, weight,
+stretch and bending, together with a look.
+
+192
+00:13:06.167 --> 00:13:10.187
+Until now the cloth was simulated at the Preview
+resolution.
+
+193
+00:13:10.227 --> 00:13:12.792
+Final uses a smaller particle distance:
+
+194
+00:13:12.832 --> 00:13:18.487
+about four times as many particles, finer folds, and
+more time per frame.
+
+195
+00:13:19.933 --> 00:13:24.583
+That is the dress: drawn, sewn, fitted and
+simulated.
+
+196
+00:13:24.623 --> 00:13:28.333
+The project file is zero five, dress.
+
+197
+00:13:33.000 --> 00:13:36.690
+The same dress behaves differently in every fabric.
+
+198
+00:13:36.730 --> 00:13:42.080
+To compare quickly, switch the simulation to Preview
+and click Simulate.
+
+199
+00:13:44.267 --> 00:13:47.934
+Open the Fabrics panel and click the gear next to a
+fabric.
+
+200
+00:13:47.974 --> 00:13:52.905
+These are the physical numbers the simulation uses:
+weight per square metre,
+
+201
+00:13:52.945 --> 00:13:59.140
+resistance to stretching along weft and warp,
+bending stiffness, thickness and friction.
+
+202
+00:13:59.180 --> 00:14:03.969
+Heavier cloth hangs straighter, a low bending value
+makes many small folds,
+
+203
+00:14:04.009 --> 00:14:06.730
+and low stretch values let the cloth give.
+
+204
+00:14:06.800 --> 00:14:13.330
+Colour belongs to the look, not to the physics:
+changing it does not change how the cloth falls.
+
+205
+00:14:13.370 --> 00:14:18.610
+The presets are starting points, not laboratory data
+for a particular fabric.
+
+206
+00:14:18.650 --> 00:14:22.570
+I close the dialog with Escape, without a change.
+
+207
+00:14:23.633 --> 00:14:27.613
+Select both panels: cursor over the table, A.
+
+208
+00:14:27.653 --> 00:14:31.813
+Choose Chiffon and click Add: the new fabric goes to
+the selected panels,
+
+209
+00:14:31.853 --> 00:14:34.673
+and the running simulation takes it over.
+
+210
+00:14:34.713 --> 00:14:41.313
+Chiffon is light and bends easily: the skirt falls
+closer to the body in small folds.
+
+211
+00:14:41.467 --> 00:14:44.037
+Now a stiff one: Denim.
+
+212
+00:14:44.077 --> 00:14:48.233
+It is nine times heavier than the chiffon and far
+stiffer in bending:
+
+213
+00:14:48.273 --> 00:14:53.597
+the folds become few and large, and the skirt stands
+away from the legs.
+
+214
+00:14:57.200 --> 00:15:00.240
+And a stretchy one: Cotton Jersey.
+
+215
+00:15:00.280 --> 00:15:06.490
+Its stretch values are low, so it gives under its
+own weight and follows the body more closely.
+
+216
+00:15:07.100 --> 00:15:10.510
+For the rest of the tutorial the dress stays satin.
+
+217
+00:15:10.550 --> 00:15:15.394
+A fabric that is already in the list is given back
+in the pattern editor's sidebar:
+
+218
+00:15:15.434 --> 00:15:19.210
+click a panel, then choose it under Panel, Fabric.
+
+219
+00:15:19.250 --> 00:15:22.270
+Once for the front, once for the back.
+
+220
+00:15:22.867 --> 00:15:24.527
+Now quality.
+
+221
+00:15:24.567 --> 00:15:31.067
+Preview and Final are two particle distances: the
+size of the triangles the cloth is simulated with.
+
+222
+00:15:31.107 --> 00:15:35.267
+Two centimetres for Preview, one centimetre for
+Final.
+
+223
+00:15:35.307 --> 00:15:39.487
+The line below shows how many particles are
+simulated now.
+
+224
+00:15:39.733 --> 00:15:41.313
+Click Final.
+
+225
+00:15:41.353 --> 00:15:44.140
+Half the distance means four times the particles:
+
+226
+00:15:44.180 --> 00:15:48.453
+the mesh is rebuilt from the current shape and the
+simulation goes on.
+
+227
+00:15:48.493 --> 00:15:54.903
+Folds smaller than about two triangles cannot exist,
+so the finer mesh shows smaller folds.
+
+228
+00:15:54.943 --> 00:15:59.133
+The time per frame that I measured on this computer
+is on screen.
+
+229
+00:15:59.367 --> 00:16:02.537
+Design at Preview, finish at Final.
+
+230
+00:16:02.577 --> 00:16:05.530
+This tutorial was tested with these two distances;
+
+231
+00:16:05.570 --> 00:16:10.587
+finer values are slower, and I have not verified
+them in this version.
+
+232
+00:16:14.600 --> 00:16:16.530
+The dress is designed.
+
+233
+00:16:16.570 --> 00:16:19.923
+Now we turn it into things the rest of Blender can
+use:
+
+234
+00:16:19.963 --> 00:16:23.730
+a final mesh, and after that a baked animation.
+
+235
+00:16:23.770 --> 00:16:26.744
+For this I switch to Blender's Layout workspace,
+
+236
+00:16:26.784 --> 00:16:31.000
+open the sidebar with N and click the Cloth Designer
+tab.
+
+237
+00:16:31.100 --> 00:16:34.161
+Click the garment in the Outliner, put the cursor
+over
+
+238
+00:16:34.201 --> 00:16:38.420
+the 3D view and press Numpad period to bring it into
+view.
+
+239
+00:16:38.700 --> 00:16:40.680
+Open the Output panel.
+
+240
+00:16:40.720 --> 00:16:44.590
+Weld Seams joins the sewn edges into one surface.
+
+241
+00:16:44.630 --> 00:16:48.390
+Final Density uses the fine mesh of the Final
+quality.
+
+242
+00:16:48.430 --> 00:16:51.550
+Packed UVs adds a second UV map.
+
+243
+00:16:51.590 --> 00:16:54.600
+And the thickness comes from the fabrics.
+
+244
+00:16:54.700 --> 00:16:56.960
+Click Create Final Mesh.
+
+245
+00:16:57.000 --> 00:17:00.300
+A new object appears: Garment Final.
+
+246
+00:17:00.340 --> 00:17:05.740
+It is an ordinary Blender mesh without pattern data,
+so it renders without the add-on.
+
+247
+00:17:05.780 --> 00:17:11.920
+The simulated garment is hidden, not deleted: the
+eye icon in the Outliner brings it back.
+
+248
+00:17:12.633 --> 00:17:16.243
+In the Properties editor, open the Modifiers tab.
+
+249
+00:17:16.283 --> 00:17:19.273
+The thickness is a Solidify modifier.
+
+250
+00:17:19.313 --> 00:17:24.543
+Its value comes from the Thickness of the fabrics, a
+fraction of a millimetre here.
+
+251
+00:17:24.583 --> 00:17:28.603
+Because it is a modifier, you can change it or
+remove it.
+
+252
+00:17:29.367 --> 00:17:32.607
+In the Data tab, open UV Maps.
+
+253
+00:17:32.647 --> 00:17:39.177
+Pattern is your flat pattern at its real size, so a
+fabric texture keeps its scale on every panel.
+
+254
+00:17:39.217 --> 00:17:43.605
+UV Packed holds the same panels fitted inside the
+zero to one square,
+
+255
+00:17:43.645 --> 00:17:46.867
+for baking textures or for a game engine.
+
+256
+00:17:46.967 --> 00:17:52.027
+To see the fabric's surface, switch the viewport
+shading to Material Preview.
+
+257
+00:17:52.067 --> 00:17:56.307
+The first time Blender compiles the shaders, which
+takes a moment.
+
+258
+00:17:57.400 --> 00:18:00.700
+The fabric's look is an ordinary node material.
+
+259
+00:18:00.740 --> 00:18:07.900
+In the Material tab, select PS Satin and set
+Roughness to zero point five: the satin gets duller.
+
+260
+00:18:07.940 --> 00:18:10.878
+One thing to know: the add-on rebuilds this material
+when
+
+261
+00:18:10.918 --> 00:18:14.780
+you change the fabric's colour or look in its
+Fabrics panel.
+
+262
+00:18:14.820 --> 00:18:17.980
+So make your own material changes last.
+
+263
+00:18:18.633 --> 00:18:22.973
+Now save: File, Save As, and a new name.
+
+264
+00:18:23.013 --> 00:18:29.553
+The blend file keeps everything: the pattern, the
+seams, the fabrics and the draped shape.
+
+265
+00:18:29.593 --> 00:18:34.893
+Save before you bake, because the bake writes its
+cache file next to the blend file.
+
+266
+00:18:38.333 --> 00:18:40.543
+The final mesh is a still.
+
+267
+00:18:40.583 --> 00:18:43.793
+For the animation we go back to the simulated
+garment,
+
+268
+00:18:43.833 --> 00:18:46.466
+so switch the final mesh off in the Outliner:
+
+269
+00:18:46.506 --> 00:18:51.767
+its eye takes it out of the viewport, and its camera
+keeps it out of renders.
+
+270
+00:18:51.867 --> 00:18:55.447
+The character was put into its rest pose for the
+design.
+
+271
+00:18:55.487 --> 00:19:01.147
+In the Dress Character panel, click Animation: it
+takes its animated pose again.
+
+272
+00:19:01.187 --> 00:19:05.807
+An outfit made with Dress Character does this by
+itself when it bakes.
+
+273
+00:19:05.847 --> 00:19:09.069
+A garment built from an empty pattern, like this
+dress,
+
+274
+00:19:09.109 --> 00:19:14.557
+does not in this version: without this click, the
+bake runs on the rest pose.
+
+275
+00:19:15.300 --> 00:19:19.050
+Now click Bake Animation, in the Simulation panel.
+
+276
+00:19:19.090 --> 00:19:22.381
+The engine starts, the cloth settles on the first
+frame,
+
+277
+00:19:22.421 --> 00:19:28.250
+and then every scene frame is simulated once: one
+hundred and twenty frames here.
+
+278
+00:19:28.290 --> 00:19:32.620
+The status bar shows the progress, and Escape
+cancels.
+
+279
+00:19:32.660 --> 00:19:35.410
+The wait is shortened in this video.
+
+280
+00:19:35.800 --> 00:19:39.210
+The result is a new object, Garment Baked.
+
+281
+00:19:39.250 --> 00:19:44.530
+It does not simulate: it reads the cache file that
+was written next to the blend file.
+
+282
+00:19:44.570 --> 00:19:49.100
+Drag in the timeline, or press Space, and it plays.
+
+283
+00:19:49.140 --> 00:19:53.600
+What you see now is that cache, not a live
+simulation.
+
+284
+00:19:53.933 --> 00:19:57.803
+Save with Control S, then open the file again.
+
+285
+00:19:57.843 --> 00:20:02.503
+The baked dress is there at once, and it plays
+without starting the engine.
+
+286
+00:20:02.543 --> 00:20:06.663
+Keep the blend file and its cache file in the same
+folder.
+
+287
+00:20:07.567 --> 00:20:11.257
+For other programs, use Blender's own exporters.
+
+288
+00:20:11.297 --> 00:20:18.687
+Click Garment Baked in the Outliner, then File,
+Export, Alembic, and turn on Selection Only.
+
+289
+00:20:18.727 --> 00:20:21.627
+Alembic carries the animated mesh.
+
+290
+00:20:21.667 --> 00:20:26.837
+The final mesh, as a still, goes out as OBJ in the
+same way.
+
+291
+00:20:27.300 --> 00:20:32.183
+That is the whole path: a character, a pattern drawn
+from nothing,
+
+292
+00:20:32.223 --> 00:20:37.410
+seams, a simulation, a final mesh and a baked
+animation.
+
