@@ -9,6 +9,8 @@
 
   // the lessons are a YouTube player: a chapter moves it there, and the chapter it plays is underlined
   var box = $('#lesson'), rows = all('#lessons button'), now = $('#lessonname'), home = 'https://www.youtube-nocookie.com', heard = false;
+  // in the store's frame a player may not start by itself before the visitor has pressed play in it: there the chapter is opened as the player's address
+  var framed = window.self !== window.top, played = false;
   var id = rows[0].parentNode.getAttribute('data-c');
   function tell(m) { box.contentWindow.postMessage(JSON.stringify(m), home); }
   function mark(t) {
@@ -25,13 +27,14 @@
     var i = m && m.info;
     if (!i) return;
     if (i.videoData && i.videoData.video_id) id = i.videoData.video_id;
+    if (i.playerState === 1) played = true;
     if (i.currentTime > 0) mark(i.currentTime);
   });
   rows.forEach(function (r) {
     r.addEventListener('click', function () {
       var c = r.parentNode.getAttribute('data-c'), t = +r.getAttribute('data-s');
-      if (heard) tell({ event: 'command', func: 'loadVideoById', args: [{ videoId: c, startSeconds: t }] });
-      else box.src = home + '/embed/' + c + '?rel=0&enablejsapi=1&autoplay=1&start=' + t;
+      if (heard && (played || !framed)) tell({ event: 'command', func: 'loadVideoById', args: [{ videoId: c, startSeconds: t }] });
+      else box.src = home + '/embed/' + c + '?rel=0&enablejsapi=1' + (framed ? '' : '&autoplay=1') + '&start=' + t;
       id = c; mark(t);
     });
   });
