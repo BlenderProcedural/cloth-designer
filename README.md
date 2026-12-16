@@ -9,7 +9,7 @@ Live page: https://blenderprocedural.github.io/cloth-designer/
 The store description shows the page in an iframe:
 
 ```html
-<iframe src="https://blenderprocedural.github.io/cloth-designer/?v=7"
+<iframe src="https://blenderprocedural.github.io/cloth-designer/?v=8"
         style="border:0;display:block;width:100%;aspect-ratio:832/13544"
         loading="lazy" title="Cloth Designer"></iframe>
 ```
@@ -29,7 +29,7 @@ Inside a frame, `assets/embed.js` opens links in a new tab and posts `{type: "cl
 - `docs.html`: the documentation; `release.js`: the version, zip name and size both pages show
 - `embed-preview.html`: the page inside an 832 px column, as the store shows it: measure the iframe's height here
 - `media/`: silent loops with poster frames (`ui_*` are recordings of the Blender window, the others renders),
-  `film.mp4`, the film of two minutes, and `course/`, the lessons with English and Turkish subtitles
+  `film.mp4`, the film (1:24), and `course/`, the lessons with English and Turkish subtitles
 - `images/`: the wall of outfits; `images/store/`: the store's featured and gallery pictures (2:1)
 - `fonts/`: Inter, under the SIL Open Font License 1.1
 
