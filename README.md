@@ -9,7 +9,7 @@ Live page: https://blenderprocedural.github.io/cloth-designer/
 The store description shows the page in an iframe:
 
 ```html
-<iframe src="https://blenderprocedural.github.io/cloth-designer/?v=9"
+<iframe src="https://blenderprocedural.github.io/cloth-designer/?v=10"
         style="border:0;display:block;width:100%;aspect-ratio:832/13544"
         loading="lazy" title="Cloth Designer"></iframe>
 ```

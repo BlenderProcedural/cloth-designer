@@ -11,8 +11,9 @@
 /* in the store's frame the frame has the page's height: no scroll bar, which would take 15 px of the width */
 html.still, html.still body { overflow: hidden; }
 html { background: var(--grey); -webkit-text-size-adjust: 100%; }
-/* nothing behind the sections, so a frame on half pixels shows the store and not a coloured hairline; the last one reaches a little further */
-html.still { background: transparent; } .still .end { box-shadow: 0 40px 0 var(--red); }
+/* nothing behind the sections, so a frame on half pixels shows the store and not a coloured hairline. The root takes the store's
+   light or dark scheme, because a frame whose scheme differs from the page round it is painted white. The last section reaches past the frame's end. */
+html.still { background: transparent; color-scheme: light dark; } html.still body { color-scheme: light; } .still .end { padding-bottom: 30px; }
 body { font: 400 17px/1.5 "CD", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -.011em; color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img, video, svg { display: block; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
