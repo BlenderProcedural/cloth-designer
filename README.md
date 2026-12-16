@@ -33,8 +33,8 @@ Inside a frame, `assets/embed.js` opens links in a new tab and posts `{type: "cl
 - `images/`: the wall of outfits; `images/store/`: the store's featured and gallery pictures (2:1)
 - `fonts/`: Inter, under the SIL Open Font License 1.1
 
-The dancers are Cycles renders of garments simulated and baked with the add-on on motion-capture dances. For the renders
-the simulated meshes were smoothed and given photographed CC0 fabrics, extra stitch detail and a modelled buckle, which
-are not part of the add-on. Made with AI.
+The dances are Cycles renders of garments simulated and baked with the add-on on motion capture. For them the simulated
+meshes were smoothed and given photographed CC0 fabrics, extra stitch detail and a modelled buckle plate. Those, and the
+dancers with their hair, shoes and sunglasses, are not part of the add-on. Made with AI.
 
 © BlenderProcedural. All rights reserved.
