@@ -54,7 +54,7 @@ dl.facts dd { font-weight: 500; }
 .film { position: relative; }
 .film img { width: 100%; height: auto; }
 .film .play.top { align-items: flex-start; padding-top: 24px; background: linear-gradient(rgba(0, 0, 0, .5), transparent 45%); }
-.film video { aspect-ratio: 16 / 9; height: auto; background: #000; }
+.film iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; background: #000; }
 
 /* pattern table */
 .table { transition: background-color .5s, color .5s; }

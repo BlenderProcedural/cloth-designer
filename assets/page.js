@@ -7,53 +7,33 @@
   var R = window.CLOTH_RELEASE || {};
   all('[data-release]').forEach(function (e) { var x = R[e.getAttribute('data-release')]; if (x) e.textContent = x; });
 
-  // a film takes the place of its picture on a click, and only then is it loaded
-  function open(box, src, at, tracks) {
-    var f = $('video', box);
-    if (!f) {
-      f = document.createElement('video');
-      f.controls = true; f.playsInline = true; f.preload = 'auto'; f.width = 832; f.height = 468;
-      box.textContent = ''; box.appendChild(f);
-    }
-    if (f.getAttribute('src') !== src) {
-      f.textContent = '';
-      f.src = src;
-      (tracks || []).forEach(function (t) {
-        var k = document.createElement('track');
-        k.kind = 'subtitles'; k.srclang = t[0]; k.label = t[1]; k.src = t[2];
-        f.appendChild(k);
-      });
-    }
-    if (at != null) {
-      if (f.readyState > 0) f.currentTime = at;
-      else f.addEventListener('loadedmetadata', function () { f.currentTime = at; }, { once: true });
-    }
-    var p = f.play();
-    if (p && p.catch) p.catch(function () { /* the controls are there */ });
-    all('video[controls]').forEach(function (o) { if (o !== f) o.pause(); });
-    return f;
-  }
-  all('[data-film]').forEach(function (b) {
-    $('.play', b).addEventListener('click', function () { open(b, b.getAttribute('data-film')); });
-  });
-
-  // the lessons
-  var box = $('#lesson'), rows = all('#lessons button'), now = $('#lessonname');
-  function mark(c, t) {
+  // the lessons are a YouTube player: a chapter moves it there, and the chapter it plays is underlined
+  var box = $('#lesson'), rows = all('#lessons button'), now = $('#lessonname'), home = 'https://www.youtube-nocookie.com', heard = false;
+  var id = rows[0].parentNode.getAttribute('data-c');
+  function tell(m) { box.contentWindow.postMessage(JSON.stringify(m), home); }
+  function mark(t) {
     var hit = null;
-    rows.forEach(function (r) { if (r.parentNode.getAttribute('data-c') === c && +r.getAttribute('data-s') <= t + .5) hit = r; });
+    rows.forEach(function (r) { if (r.parentNode.getAttribute('data-c') === id && +r.getAttribute('data-s') <= t + .5) hit = r; });
     rows.forEach(function (r) { if (r === hit) r.setAttribute('aria-current', 'true'); else r.removeAttribute('aria-current'); });
     if (hit) now.textContent = $('h3', hit.parentNode).firstChild.textContent.trim() + ': ' + hit.firstChild.textContent.trim();
   }
-  function lesson(c, t) {
-    var b = 'media/course/';
-    var f = open(box, b + c + '.mp4?' + v, t, [['en', 'English', b + c + '.en.vtt?' + v], ['tr', 'Türkçe', b + c + '.tr.vtt?' + v]]);
-    f.ontimeupdate = function () { mark(c, f.currentTime); };
-    mark(c, t);
-  }
-  $('.play', box).addEventListener('click', function () { lesson('main', 0); });
+  box.addEventListener('load', function () { heard = false; tell({ event: 'listening', id: 'lesson', channel: 'widget' }); });
+  window.addEventListener('message', function (e) {
+    if (e.source !== box.contentWindow || e.origin !== home) return;
+    heard = true;
+    var m; try { m = JSON.parse(e.data); } catch (err) { return; }
+    var i = m && m.info;
+    if (!i) return;
+    if (i.videoData && i.videoData.video_id) id = i.videoData.video_id;
+    if (i.currentTime > 0) mark(i.currentTime);
+  });
   rows.forEach(function (r) {
-    r.addEventListener('click', function () { lesson(r.parentNode.getAttribute('data-c'), +r.getAttribute('data-s')); });
+    r.addEventListener('click', function () {
+      var c = r.parentNode.getAttribute('data-c'), t = +r.getAttribute('data-s');
+      if (heard) tell({ event: 'command', func: 'loadVideoById', args: [{ videoId: c, startSeconds: t }] });
+      else box.src = home + '/embed/' + c + '?rel=0&enablejsapi=1&autoplay=1&start=' + t;
+      id = c; mark(t);
+    });
   });
 
   // the pattern table
