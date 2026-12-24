@@ -1,6 +1,6 @@
 # Cloth Designer: product page
 
-This repository holds only the description page of **Cloth Designer**, a sewing pattern and GPU cloth add-on for Blender 4.5 LTS, 5.2 LTS and 5.3 (Windows, NVIDIA GPU). It does not contain the add-on.
+This repository holds only the description page of **Cloth Designer**, a sewing pattern and GPU cloth add-on for Blender 4.5 LTS, 5.2 LTS and 5.3 (Windows, Linux). It does not contain the add-on.
 
 Live page: https://blenderprocedural.github.io/cloth-designer/
 
